@@ -182,3 +182,16 @@ test('a selected box is retyped without Clear (#88)', async ({ page }) => {
   // Nothing submitted on its own: still the first Task.
   await expect(page.getByText(t('round.progress', { n: 1, total: 10 }))).toBeVisible()
 })
+
+test('the hour and minute boxes are the same width', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel(t('welcome.nameLabel')).fill('Оля')
+  await page.getByRole('button', { name: t('welcome.start') }).click()
+  await page.getByRole('radio', { name: startingWith(t('games.setTime.name')) }).check()
+  await page.getByRole('button', { name: t('settings.play') }).click()
+
+  const hours = await page.getByRole('button', { name: t('round.hours') }).boundingBox()
+  const minutes = await page.getByRole('button', { name: t('round.minutes') }).boundingBox()
+  expect(hours!.width).toBeGreaterThan(0)
+  expect(minutes!.width).toBe(hours!.width)
+})
