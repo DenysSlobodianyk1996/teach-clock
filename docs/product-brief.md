@@ -163,7 +163,7 @@ Rules shared by Drag Arrows and Set Time:
 
 ### Set Time: input
 
-- Hour and minute boxes, up to two digits each. The Player taps a box to select it. One digit reads
+- Hour and minute boxes of the same width, up to two digits each. The Player taps a box to select it. One digit reads
   with a leading zero (`1` → 01, `5` minutes → 05).
 - A box is complete when no further digit could fit its range: the hours after a first digit 2–9
   (shown as typed, `8`), the minutes after a first digit 6–9 (shown at once as `07`), either box

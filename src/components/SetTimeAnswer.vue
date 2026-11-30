@@ -217,6 +217,8 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* One width for both boxes: each holds two digits. */
+  width: 120px;
   height: 96px;
   padding: 0;
   border-radius: 22px;
@@ -227,12 +229,6 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     900 58px 'Nunito',
     sans-serif;
   cursor: pointer;
-}
-.timebox.hour {
-  width: 92px;
-}
-.timebox.minute {
-  width: 150px;
 }
 .timebox.focus {
   border-color: var(--accent);
@@ -337,6 +333,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     display: none;
   }
   .timebox {
+    width: 96px;
     height: 56px;
     font-size: 38px;
   }
@@ -345,12 +342,6 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   }
   .submit {
     min-height: 48px;
-  }
-  .timebox.hour {
-    width: 76px;
-  }
-  .timebox.minute {
-    width: 120px;
   }
 }
 </style>

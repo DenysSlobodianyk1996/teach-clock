@@ -158,8 +158,7 @@
 .timebox-row .mm { grid-column: 3; }
 .range { grid-row: 2; line-height: 1.4; font-weight: 800; color: var(--muted); }
 .timebox { display: flex; align-items: center; justify-content: center; height: 96px; border-radius: 22px; background: var(--face); color: var(--num); font: 900 58px "Nunito", sans-serif; border: 4px solid transparent; }
-.timebox.h { width: 92px; }
-.timebox.mm { width: 150px; }
+.timebox.h, .timebox.mm { width: 120px; }
 .timebox.focus { border-color: var(--accent); }
 .timebox.empty { color: rgba(42, 38, 51, 0.28); }
 .colon { font: 900 58px "Nunito", sans-serif; color: var(--text); }
