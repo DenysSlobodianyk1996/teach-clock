@@ -5,6 +5,8 @@ A browser game that teaches children to read and set an analogue clock. Four gam
 
 **Play it:** https://denysslobodianyk1996.github.io/teach-clock/
 
+**Get it on Google Play:** https://play.google.com/store/apps/details?id=app.teachclockforkids
+
 - [Product brief](docs/product-brief.md): screens, games, rules
 - [Glossary](GLOSSARY.md)
 - [Tech stack](docs/tech-stack.md)
