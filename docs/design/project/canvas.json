@@ -10,7 +10,7 @@
     "Welcome.dc.html": { "x": 0, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Вітання" },
     "Settings.dc.html": { "x": 1104, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Налаштування (чотири гри, Розстав години, Години 1–12)" },
     "LightSettings.dc.html": { "x": 2208, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Світла тема · Налаштування" },
-    "SettingsSetTime.dc.html": { "x": 3312, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Налаштування (Який час?, з кроком)" },
+    "SettingsSetTime.dc.html": { "x": 3312, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Налаштування (Який час?, Крок хвилин і Години)" },
     "LeaveRound.dc.html": { "x": 4416, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Вийти з раунду?" },
     "Privacy.dc.html": { "x": 5520, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Конфіденційність" },
     "SettingsHours24.dc.html": { "x": 6624, "y": 1168, "w": 1024, "h": 768, "title": "Планшет · Налаштування (Розстав години, Години 13–24)" },
@@ -40,7 +40,7 @@
     "PhoneSettings.dc.html": { "x": 880, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Налаштування (360 × 640, Footer унизу)" },
     "PhoneSettingsGameInfo.dc.html": { "x": 1320, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Налаштування: ⓘ Гра відкрито" },
     "PhoneSettingsHours.dc.html": { "x": 1760, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Налаштування: Розстав години (Години)" },
-    "PhoneSettingsSetTime.dc.html": { "x": 2200, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Налаштування: Який час? (Крок хвилин)" },
+    "PhoneSettingsSetTime.dc.html": { "x": 2200, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Налаштування: Який час? (Крок хвилин і Години)" },
     "PhoneSetTime.dc.html": { "x": 2640, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Який час?" },
     "PhoneDragArrows.dc.html": { "x": 3080, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Постав стрілки" },
     "PhoneDragHours.dc.html": { "x": 3520, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Розстав години" },
@@ -49,6 +49,9 @@
     "PhoneDragHours24.dc.html": { "x": 4870, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Розстав години 13–24 · Навчання: помилка" },
     "PhoneWelcomeNameError.dc.html": { "x": 5310, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Вітання: порожнє ім’я" },
     "PhoneWelcomeLanguageMenu.dc.html": { "x": 5750, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Меню мов" },
+    "PhoneDragArrows24.dc.html": { "x": 6190, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Постав стрілки 13–24 · Навчання" },
+    "PhoneSetTime24Wrong.dc.html": { "x": 6630, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Який час? 13–24 · Навчання: помилка" },
+    "PhoneSetTime24Error.dc.html": { "x": 7070, "y": 7340, "w": 360, "h": 640, "title": "Телефон · Який час? 13–24 · година поза межами" },
 
     "DesktopWelcome.dc.html": { "x": 0, "y": 9380, "w": 1440, "h": 900, "title": "Комп’ютер · Вітання" },
     "DesktopSettings.dc.html": { "x": 1520, "y": 9380, "w": 1440, "h": 900, "title": "Комп’ютер · Налаштування" },
@@ -68,7 +71,10 @@
     "PhoneWelcome.dc.html", "PhoneWelcomeInfo.dc.html", "PhoneSettings.dc.html", "PhoneSettingsGameInfo.dc.html", "PhoneSettingsHours.dc.html", "PhoneSettingsSetTime.dc.html", "PhoneSetTime.dc.html", "PhoneDragArrows.dc.html", "PhoneDragHours.dc.html", "PhoneDragMinutes.dc.html", "PhoneSummary.dc.html", "PhoneDragHours24.dc.html",
     "DesktopWelcome.dc.html", "DesktopSettings.dc.html", "DesktopSetTime.dc.html", "DesktopDragArrows.dc.html", "DesktopDragHours.dc.html", "DesktopDragMinutes.dc.html", "DesktopSummary.dc.html",
     "PhoneWelcomeNameError.dc.html",
-    "PhoneWelcomeLanguageMenu.dc.html"
+    "PhoneWelcomeLanguageMenu.dc.html",
+    "PhoneDragArrows24.dc.html",
+    "PhoneSetTime24Wrong.dc.html",
+    "PhoneSetTime24Error.dc.html"
   ],
   "notes": {
     "rowStyle": { "x": 0, "y": -260, "text": "Стиль і елементи", "kind": "title1", "maxW": 1024 },
@@ -77,7 +83,7 @@
     "rowArrows": { "x": 0, "y": 3244, "text": "Постав стрілки (Drag Arrows)", "kind": "title1", "maxW": 3232 },
     "rowNumbers": { "x": 0, "y": 4412, "text": "Розстав години і хвилини (Drag Hours, Drag Minutes)", "kind": "title1", "maxW": 5440 },
     "rowSummary": { "x": 0, "y": 5580, "text": "Підсумок (Summary)", "kind": "title1", "maxW": 5440 },
-    "rowPhone": { "x": 0, "y": 7080, "text": "Телефон: до 768 px завширшки або вертикально", "kind": "title1", "maxW": 6110 },
+    "rowPhone": { "x": 0, "y": 7080, "text": "Телефон: до 768 px завширшки або вертикально", "kind": "title1", "maxW": 7430 },
     "rowDesktop": { "x": 0, "y": 9120, "text": "Комп’ютер: ігрова зона до 1024 px", "kind": "title1", "maxW": 10560 }
   },
   "designSystems": []
