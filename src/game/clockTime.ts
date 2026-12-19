@@ -1,6 +1,6 @@
 /**
- * Clock Time: what the hands show, an hour 1–12 and a minute 0–59, no seconds. In Hours 13–24 it stays
- * the same (the hands cannot tell 3:40 from 15:40); only how its hour is written changes.
+ * Clock Time: what the hands show, an hour and a minute 0–59, no seconds. The hour is held as 1–12 in
+ * both Hours (the hands cannot tell 3:40 from 15:40); `writtenHour` gives the 13–23 or 00 of 13–24.
  * Plain TypeScript, no Vue.
  */
 import type { Hours } from './settings.ts'

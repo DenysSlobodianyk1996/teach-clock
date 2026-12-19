@@ -17,7 +17,7 @@ describe('HintClock', () => {
 
   it('in 13–24 shows the 13–24 face and writes the hour after midnight 00', () => {
     wrapper = mountComponent(HintClock, { time: clockTime(12, 15), hours: 24 })
-    expect(wrapper.find('[data-midnight]').exists()).toBe(true)
+    expect(wrapper.find('[data-circle24]').exists()).toBe(true)
     expect(wrapper.findAll('.c-num.lit').map((n) => n.text())).toEqual(['00'])
     expect(wrapper.get('.big-time').text()).toBe('00:15')
   })

@@ -20,7 +20,7 @@ test('a Drag Arrows 13–24 Teach Round: 00 at the top, 24 above the rim, the Hi
   // The face: 13–23 and 00, with 24 in its circle over the rim. The hands start at 00:00.
   await expect(clock.locator('.c-num:not(.c-lit-glow)')).toHaveCount(12)
   await expect(clock.locator('.c-num.lit')).toHaveText('00')
-  await expect(clock.locator('[data-midnight]')).toHaveText('24')
+  await expect(clock.locator('[data-circle24]')).toHaveText('24')
   await expect(page.locator(handsAt('00:00'))).toBeVisible()
 
   // Only the Hour Hand moved, to an hour that is not the Task's: 14 or 15.
@@ -32,7 +32,7 @@ test('a Drag Arrows 13–24 Teach Round: 00 at the top, 24 above the rim, the Hi
   await submit.click()
   const popup = wrongPopup(page)
   await expect(popup.locator('.big-time')).toHaveText(first)
-  await expect(popup.locator('[data-midnight]')).toHaveText('24')
+  await expect(popup.locator('[data-circle24]')).toHaveText('24')
   await expect(popup.locator('.c-num.lit')).toHaveText(first.slice(0, 2))
   await closeWrongPopup(page, 'setCorrect')
   await expect(page.locator(handsAt(first))).toBeVisible()
@@ -53,7 +53,7 @@ test('a Drag Arrows 13–24 Teach Round: 00 at the top, 24 above the rim, the Hi
   await expect(page.locator('.details')).toContainText(
     `${t('levels.15.name')} · ${t('hours.24.name')}`,
   )
-  await expect(page.locator('svg.clock [data-midnight]')).toHaveCount(11)
+  await expect(page.locator('svg.clock [data-circle24]')).toHaveCount(11)
   await expect(
     page
       .getByRole('region', { name: t('summary.wrong') })

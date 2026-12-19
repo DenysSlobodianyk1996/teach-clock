@@ -110,7 +110,7 @@ describe('Summary screen', () => {
     )
     expect(wrong.get('s').text()).toBe('00:59')
     expect(wrong.get('b').text()).toBe(written[0])
-    expect(wrapper.findAll('svg.clock [data-midnight]')).toHaveLength(11)
+    expect(wrapper.findAll('svg.clock [data-circle24]')).toHaveLength(11)
   })
 
   it('shows Right Tasks as small clocks', async () => {

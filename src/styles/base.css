@@ -151,13 +151,13 @@ input {
   /* In Drag Arrows the numbers sit over the grips; a press on one must reach the grip. */
   pointer-events: none;
 }
-/* 13–24: the 24 in its circle above the rim, drawn like the face. */
-.c-midnight {
+/* 13–24: the 24 Circle above the rim, drawn like the face. */
+.c-circle24 {
   fill: var(--face);
   stroke: var(--rim);
   stroke-width: 2;
 }
-.c-midnight-num {
+.c-circle24-num {
   fill: var(--num);
   font:
     900 13px 'Nunito',

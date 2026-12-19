@@ -94,7 +94,7 @@ for (const viewport of [
           .check()
         await page.getByRole('radio', { name: startingWith(lookup('hours.24.name')) }).check()
         await page.getByRole('button', { name: lookup('settings.play') }).click()
-        const circle = page.locator('.clock-side [data-midnight]')
+        const circle = page.locator('.clock-side [data-circle24]')
         await expect(circle).toBeInViewport({ ratio: 1 })
         await expectNoScroll(page, 'dragArrows 13–24')
         const taskLine = (await page.locator('.task-no').boundingBox())!
@@ -106,7 +106,7 @@ for (const viewport of [
         // Untouched hands are never right.
         await page.getByRole('button', { name: lookup('round.submit') }).click()
         const popup = page.getByRole('dialog')
-        await expect(popup.locator('[data-midnight]')).toBeInViewport({ ratio: 1 })
+        await expect(popup.locator('[data-circle24]')).toBeInViewport({ ratio: 1 })
         for (const button of await popup.getByRole('button').all())
           await expect(button).toBeInViewport({ ratio: 1 })
         expect(await popup.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0)
@@ -173,7 +173,7 @@ for (const viewport of [
         await page.getByRole('radio', { name: startingWith(lookup('hours.24.name')) }).check()
         await expectNoScroll(page, 'Settings, Drag Arrows')
         await page.getByRole('button', { name: lookup('settings.play') }).click()
-        await expect(page.locator('.clock-side [data-midnight]')).toBeInViewport({ ratio: 1 })
+        await expect(page.locator('.clock-side [data-circle24]')).toBeInViewport({ ratio: 1 })
         await expectNoScroll(page, 'dragArrows 13–24')
       })
     }

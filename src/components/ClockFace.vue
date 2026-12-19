@@ -18,7 +18,7 @@ export type Hand = 'hour' | 'minute'
  * in Teach. `draggable` adds a grip to each hand tip: grabbing a hand and moving the pointer emits
  * `drag` with the pointer's angle, and the parent decides the new Clock Time. `pointed` lights up
  * where the hands point: the Minute Hand's tick and the Hour Hand's number, each in its hand's colour.
- * In `hours` 13–24 the face shows 13–23 with 00 at the top, and 24 in a circle above the rim: the
+ * In `hours` 13–24 the face shows 13–23 with 00 at the top, and the 24 Circle above the rim: the
  * clock is then taller than wide, by the CSS variable `--clock-tall` (1 when square), so whoever
  * sizes it by height divides by that.
  */
@@ -40,8 +40,8 @@ const numbers = computed(() =>
   numberPositions(66).map((place) => ({ ...place, text: writtenHour(place.n, props.hours) })),
 )
 
-/** The circle with 24, resting on the rim above 00 so the hands never cover it. */
-const MIDNIGHT = { y: -109, r: 10.5 }
+/** The 24 Circle, resting on the rim above 00 so the hands never cover it. */
+const CIRCLE_24 = { y: -109, r: 10.5 }
 /** The viewBox: the face reaches 100 units from the pin every way; the circle adds room above only. */
 const view = computed(() => {
   const above = props.hours === 24 ? 121 : 100
@@ -157,9 +157,9 @@ function release(event: PointerEvent) {
     @lostpointercapture="release"
   >
     <circle class="c-face" r="94" />
-    <g v-if="hours === 24" data-midnight pointer-events="none">
-      <circle class="c-midnight" :cy="MIDNIGHT.y" :r="MIDNIGHT.r" />
-      <text class="c-midnight-num" :y="MIDNIGHT.y">24</text>
+    <g v-if="hours === 24" data-circle24 pointer-events="none">
+      <circle class="c-circle24" :cy="CIRCLE_24.y" :r="CIRCLE_24.r" />
+      <text class="c-circle24-num" :y="CIRCLE_24.y">24</text>
     </g>
     <circle
       class="c-tick"

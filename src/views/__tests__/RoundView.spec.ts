@@ -314,7 +314,7 @@ describe('Round screen, Drag Arrows in 13–24', () => {
     for (let i = 0; i < 10; i++) {
       expect(target()).toMatch(/^(00|1[3-9]|2[0-3]):\d{2}$/)
       expect(target()).not.toBe('00:00')
-      expect(wrapper.find('.clock-side [data-midnight]').exists()).toBe(true)
+      expect(wrapper.find('.clock-side [data-circle24]').exists()).toBe(true)
       expect(handsLabel()).toBe(handsAt('00:00'))
       await submitHands()
     }
@@ -339,7 +339,7 @@ describe('Round screen, Drag Arrows in 13–24', () => {
     await submitHands()
     const popup = wrapper.get('[role="dialog"]')
     expect(popup.get('.big-time').text()).toBe(correct)
-    expect(popup.find('[data-midnight]').exists()).toBe(true)
+    expect(popup.find('[data-circle24]').exists()).toBe(true)
     const hour = String(h).padStart(2, '0')
     const next = h === 23 ? '00' : h === 0 ? '13' : String(h + 1)
     expect([

@@ -144,13 +144,13 @@ describe('ClockFace in 13–24', () => {
       '23',
       '00',
     ])
-    expect(wrapper.get('[data-midnight]').text()).toBe('24')
+    expect(wrapper.get('[data-circle24]').text()).toBe('24')
     expect(wrapper.attributes('aria-label')).toBe(t('app.clockShows', { time: '15:05' }))
   })
 
   it('has no 24 circle in 1–12', () => {
     const wrapper = mountComponent(ClockFace, { time: clockTime(3, 5), hours: 12 })
-    expect(wrapper.find('[data-midnight]').exists()).toBe(false)
+    expect(wrapper.find('[data-circle24]').exists()).toBe(false)
     expect(wrapper.attributes('viewBox')).toBe('-100 -100 200 200')
   })
 
