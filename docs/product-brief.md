@@ -264,7 +264,7 @@ Rules shared by Drag Arrows and Set Time:
   the drag Games' Submit) has its space kept from the first Task, empty until needed.
 - On a phone the clock is as big as the screen allows, one size for the whole Round: it takes the
   height the header, the dots and the answer area leave, never below about 150 px, and grows on
-  taller phones. In Drag Arrows and Set Time the clock is about 15% smaller than its space, to leave
+  taller phones. In Drag Arrows and Set Time the clock is about a sixth smaller than its space, to leave
   room for the circles outside the rim: the same size in Teach and Test, so it does not
   jump between Modes. Every Round fits a 360 × 640 screen without scrolling, Submit or Done in view,
   in Teach and Test.
