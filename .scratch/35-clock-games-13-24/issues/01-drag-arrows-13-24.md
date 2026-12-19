@@ -8,7 +8,7 @@
 
 **Checklist:**
 
-- [ ] Tests first (`src/game`): the times a Round can ask, in both Hours; how a time is written (00:15, 15:05); the Teach lines in 13–24.
+- [ ] Tests first (`src/game`): the times a Round can ask, in both Hours; how a time is written (00:15, 15:05); the hour and on-the-hour Teach lines in 13–24 (the minute lines are ticket 03).
 - [ ] Hours reaches a clock Round and its Summary; today `round.ts` and `summary.ts` carry it for the drag Games only.
 - [ ] `ClockFace.vue` draws the 13–24 face; the Lit Place works on it (00 lights at the top).
 - [ ] Every place that writes a time follows Hours: the target, the clock's label, the Hint, the Summary and its words for screen readers.
