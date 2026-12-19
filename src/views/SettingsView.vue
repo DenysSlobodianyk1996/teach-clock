@@ -443,6 +443,30 @@ h1 {
       min-height: 52px;
     }
   }
+  /* A 640 px phone whose system bars take about 80 more: four sections still fit, every card and
+     button at least 44 px to tap. */
+  @media (max-height: 680px) {
+    .settings {
+      gap: 5px;
+      padding-top: 0;
+      padding-bottom: 6px;
+    }
+    .group legend {
+      margin-bottom: 2px;
+    }
+    .row {
+      gap: 6px;
+    }
+    .games :deep(.choice),
+    .modes :deep(.choice) {
+      min-height: 44px;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .actions .btn {
+      min-height: 46px;
+    }
+  }
   /* Back and Play share the row equally, so both fit a 360 px phone. */
   .actions .btn {
     flex: 1 1 0;
