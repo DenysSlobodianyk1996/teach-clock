@@ -38,6 +38,7 @@ Local issue tracker. Each batch of work is one folder, worked through the main f
 | [31-search-visibility](31-search-visibility/)                           | feature       | done        | no   | #93                      |
 | [32-welcome-clock-old-webview](32-welcome-clock-old-webview/)           | fixes         | done        | no   | #94                      |
 | [34-set-time-equal-boxes](34-set-time-equal-boxes/)                     | fixes         | in progress | no   | #96                      |
+| [35-clock-games-13-24](35-clock-games-13-24/)                           | feature       | planned     | no   | —                        |
 
 Kinds: first version, feature, fixes. Status: planned, in progress, done.
 
