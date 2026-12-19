@@ -43,6 +43,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 - [ ] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "Довга стрілка показує вгору — отже, рівно {time}." Is that how you would say it to a child?
 - [ ] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "Довга стрілка показує на {circle} — це {minute} хв." and, between circles, "Довга стрілка трохи далі за {circle}. Рахуй далі маленькі поділки — виходить {minute} хв." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
 - [ ] Batch 35, new: Set Time in 13–24 says "Години — від 13 до 23 або 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [ ] Batch 35, new: the Play listing says "В обох іграх є й години від 13 до 24, тож дитина може потренуватися з часом на зразок 15:40 чи 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                           |
 | ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -80,6 +81,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 - [ ] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "Der große Zeiger zeigt nach oben – es ist also genau {time}." Is that how you would say it to a child?
 - [ ] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "Der große Zeiger zeigt auf die {circle} – das ist Minute {minute}." and, between circles, "Der große Zeiger steht kurz hinter der {circle}. Zähle von dort die kleinen Striche: Das ergibt Minute {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
 - [ ] Batch 35, new: Set Time in 13–24 says "Stunden: von 13 bis 23 oder 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [ ] Batch 35, new: the Play listing says "In beiden Spielen gibt es auch die Stunden 13 bis 24, so übt dein Kind Uhrzeiten wie 15:40 und 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                      |
 | ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,6 +121,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 - [ ] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La grande aiguille est tout en haut : l’heure exacte est donc {time}." Is that how you would say it to a child?
 - [ ] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La grande aiguille montre {circle} : c’est la minute {minute}." and, between circles, "La grande aiguille a juste dépassé {circle}. Compte les petits traits à partir de là : c’est la minute {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
 - [ ] Batch 35, new: Set Time in 13–24 says "Heures : de 13 à 23, ou 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [ ] Batch 35, new: the Play listing says "Ces deux jeux proposent aussi les heures de 13 à 24 : votre enfant s’exerce avec des heures comme 15:40 ou 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                            |
 | ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -157,6 +160,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 - [ ] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La lancetta grande è in alto: quindi l’ora esatta è {time}." Is that how you would say it to a child?
 - [ ] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La lancetta grande indica {circle}: è il minuto {minute}." and, between circles, "La lancetta grande ha appena superato {circle}. Conta le tacche piccole da lì: è il minuto {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
 - [ ] Batch 35, new: Set Time in 13–24 says "Ore: da 13 a 23, oppure 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [ ] Batch 35, new: the Play listing says "In entrambi i giochi ci sono anche le ore da 13 a 24, così tuo figlio si esercita con orari come 15:40 e 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                  |
 | ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,6 +197,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 - [ ] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La manecilla grande señala hacia arriba: la hora exacta es {time}." Is that how you would say it to a child?
 - [ ] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La manecilla grande señala el {circle}: es el minuto {minute}." and, between circles, "La manecilla grande acaba de pasar el {circle}. Cuenta las marcas pequeñas desde ahí: es el minuto {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
 - [ ] Batch 35, new: Set Time in 13–24 says "Horas: de 13 a 23, o 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [ ] Batch 35, new: the Play listing says "Los dos juegos tienen también las horas del 13 al 24, así tu hijo practica con horas como 15:40 y 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                 |
 | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

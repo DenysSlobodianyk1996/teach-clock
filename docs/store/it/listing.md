@@ -16,7 +16,7 @@ Impara l'ora — per bambini
 I bambini imparano a leggere l’ora e a muovere le lancette. Senza pubblicità.
 ```
 
-## Full description (2552 / 4000)
+## Full description (2664 / 4000)
 
 ```text
 «Impara l'ora» è un gioco tranquillo che aiuta i bambini a capire un normale orologio con le lancette: dove stanno i numeri, come si contano i minuti, come si spostano le lancette su un orario e come si legge l’ora.
@@ -30,7 +30,7 @@ QUATTRO GIOCHI
 • Muovi le lancette. Il gioco indica un orario e tuo figlio trascina la lancetta piccola e quella grande per mostrarlo. La lancetta piccola avanza gradualmente, proprio come su un vero orologio.
 • Leggi l’orario. L’orologio mostra un orario e tuo figlio lo scrive in cifre.
 
-In «Sposta le ore» e «Sposta i minuti» un numero si può trascinare, oppure toccare e poi posare con un tocco al suo posto: comodo per le dita piccole. In «Muovi le lancette» e «Leggi l’orario» puoi scegliere il passo dei minuti: 15, 5 o 1 minuto, dal più facile al più difficile.
+In «Sposta le ore» e «Sposta i minuti» un numero si può trascinare, oppure toccare e poi posare con un tocco al suo posto: comodo per le dita piccole. In «Muovi le lancette» e «Leggi l’orario» puoi scegliere il passo dei minuti: 15, 5 o 1 minuto, dal più facile al più difficile. In entrambi i giochi ci sono anche le ore da 13 a 24, così tuo figlio si esercita con orari come 15:40 e 00:15.
 
 DUE MODALITÀ
 

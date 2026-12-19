@@ -16,7 +16,7 @@ Aprende la hora — para niños
 Los niños aprenden a leer la hora y a mover las manecillas. Sin anuncios.
 ```
 
-## Full description (2506 / 4000)
+## Full description (2611 / 4000)
 
 ```text
 «Aprende la hora» es un juego tranquilo que ayuda a los niños a entender un reloj normal de manecillas: dónde van los números, cómo se cuentan los minutos, cómo se ponen las manecillas en una hora y cómo se lee la hora que marca el reloj.
@@ -30,7 +30,7 @@ CUATRO JUEGOS
 • Mueve las manecillas. El juego indica una hora y tu hijo arrastra la manecilla pequeña y la grande para mostrarla. La manecilla pequeña avanza poco a poco, igual que en un reloj de verdad.
 • Lee el reloj. El reloj marca una hora y tu hijo la escribe con cifras.
 
-En «Pon las horas» y «Pon los minutos» un número se puede arrastrar, o tocar y luego tocar su sitio: cómodo para los dedos pequeños. En «Mueve las manecillas» y «Lee el reloj» puedes elegir el paso de minutos: 15, 5 o 1 minuto, de más fácil a más difícil.
+En «Pon las horas» y «Pon los minutos» un número se puede arrastrar, o tocar y luego tocar su sitio: cómodo para los dedos pequeños. En «Mueve las manecillas» y «Lee el reloj» puedes elegir el paso de minutos: 15, 5 o 1 minuto, de más fácil a más difícil. Los dos juegos tienen también las horas del 13 al 24, así tu hijo practica con horas como 15:40 y 00:15.
 
 DOS MODOS
 
