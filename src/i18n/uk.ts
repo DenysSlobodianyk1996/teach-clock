@@ -80,10 +80,13 @@ export default {
     minutes: 'Хвилини',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to}, 00',
     clear: 'Стерти',
     submit: 'Перевірити',
     errors: {
       hour: 'Години — від 1 до 12',
+      hourLate: 'Години — від 13 до 23 або 00',
       minute: 'Хвилини — від 00 до 59',
     },
   },

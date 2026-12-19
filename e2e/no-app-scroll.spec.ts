@@ -62,55 +62,61 @@ for (const viewport of [
         )
       })
 
-      test('Settings with four sections fit: Drag Arrows, Hours below Level', async ({ page }) => {
-        await toSettings(page, lookup)
-        await page
-          .getByRole('radio', { name: startingWith(lookup('games.dragArrows.name')) })
-          .check()
-        await expectNoScroll(page, 'Settings, Drag Arrows')
-        const tops: number[] = []
-        for (const section of ['game', 'mode', 'level', 'hours'] as const) {
-          const heading = page.locator('legend').getByText(lookup(`settings.${section}`), {
-            exact: true,
-          })
-          await expect(heading).toBeInViewport({ ratio: 1 })
-          tops.push((await heading.boundingBox())!.y)
-        }
-        expect(tops, 'the sections in order').toEqual([...tops].sort((a, b) => a - b))
-        const targets = page.locator('.settings').locator('.choice, .actions button')
-        await expect(targets).toHaveCount(13)
-        for (const target of await targets.all()) {
-          await expect(target).toBeInViewport({ ratio: 1 })
-          expect((await target.boundingBox())!.height, 'easy to tap').toBeGreaterThanOrEqual(44)
-        }
-      })
+      for (const game of ['dragArrows', 'setTime'] as const) {
+        test(`Settings with four sections fit: ${game}, Hours below Level`, async ({ page }) => {
+          await toSettings(page, lookup)
+          await page
+            .getByRole('radio', { name: startingWith(lookup(`games.${game}.name`)) })
+            .check()
+          await expectNoScroll(page, `Settings, ${game}`)
+          const tops: number[] = []
+          for (const section of ['game', 'mode', 'level', 'hours'] as const) {
+            const heading = page.locator('legend').getByText(lookup(`settings.${section}`), {
+              exact: true,
+            })
+            await expect(heading).toBeInViewport({ ratio: 1 })
+            tops.push((await heading.boundingBox())!.y)
+          }
+          expect(tops, 'the sections in order').toEqual([...tops].sort((a, b) => a - b))
+          const targets = page.locator('.settings').locator('.choice, .actions button')
+          await expect(targets).toHaveCount(13)
+          for (const target of await targets.all()) {
+            await expect(target).toBeInViewport({ ratio: 1 })
+            expect((await target.boundingBox())!.height, 'easy to tap').toBeGreaterThanOrEqual(44)
+          }
+        })
 
-      test('a dragArrows Round in 13–24 fits with the circle above the rim, the Hint too', async ({
-        page,
-      }) => {
-        await toSettings(page, lookup)
-        await page
-          .getByRole('radio', { name: startingWith(lookup('games.dragArrows.name')) })
-          .check()
-        await page.getByRole('radio', { name: startingWith(lookup('hours.24.name')) }).check()
-        await page.getByRole('button', { name: lookup('settings.play') }).click()
-        const circle = page.locator('.clock-side [data-circle24]')
-        await expect(circle).toBeInViewport({ ratio: 1 })
-        await expectNoScroll(page, 'dragArrows 13–24')
-        const taskLine = (await page.locator('.task-no').boundingBox())!
-        expect(
-          (await circle.boundingBox())!.y,
-          'the circle clear of the Task line',
-        ).toBeGreaterThanOrEqual(taskLine.y + taskLine.height)
+        test(`a ${game} Round in 13–24 fits with the circle above the rim, the Hint too`, async ({
+          page,
+        }) => {
+          await toSettings(page, lookup)
+          await page
+            .getByRole('radio', { name: startingWith(lookup(`games.${game}.name`)) })
+            .check()
+          await page.getByRole('radio', { name: startingWith(lookup('hours.24.name')) }).check()
+          await page.getByRole('radio', { name: startingWith(lookup('levels.15.name')) }).check()
+          await page.getByRole('button', { name: lookup('settings.play') }).click()
+          const circle = page.locator('.clock-side [data-circle24]')
+          await expect(circle).toBeInViewport({ ratio: 1 })
+          await expectNoScroll(page, `${game} 13–24`)
+          const taskLine = (await page.locator('.task-no').boundingBox())!
+          expect(
+            (await circle.boundingBox())!.y,
+            'the circle clear of the Task line',
+          ).toBeGreaterThanOrEqual(taskLine.y + taskLine.height)
 
-        // Untouched hands are never right.
-        await page.getByRole('button', { name: lookup('round.submit') }).click()
-        const popup = page.getByRole('dialog')
-        await expect(popup.locator('[data-circle24]')).toBeInViewport({ ratio: 1 })
-        for (const button of await popup.getByRole('button').all())
-          await expect(button).toBeInViewport({ ratio: 1 })
-        expect(await popup.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0)
-      })
+          // Never right: the untouched hands, and 00:01, off the 15-minute step.
+          if (game === 'setTime') await page.keyboard.type('0001')
+          await page.getByRole('button', { name: lookup('round.submit') }).click()
+          const popup = page.getByRole('dialog')
+          await expect(popup.locator('[data-circle24]')).toBeInViewport({ ratio: 1 })
+          for (const button of await popup.getByRole('button').all())
+            await expect(button).toBeInViewport({ ratio: 1 })
+          expect(await popup.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(
+            0,
+          )
+        })
+      }
 
       test('Welcome with the name error showing fits', async ({ page }) => {
         await page.goto('/')

@@ -13,7 +13,7 @@ export type Level = (typeof LEVELS)[number]
 /**
  * Hours: which half of the day a Game plays, by its last hour, in the order Settings shows them.
  * Drag Hours places 1–12 or 13–24 (24 at the top), with the Hour Badges on the face. Drag Arrows
- * shows and writes its times in 1–12, or in 13–23 and 00.
+ * and Set Time show and write their times in 1–12, or in 13–23 and 00.
  */
 export const HOURS = [12, 24] as const
 export type Hours = (typeof HOURS)[number]
@@ -35,9 +35,9 @@ export function isNumbersGame(game: Game): game is NumbersGame {
   return game === 'dragHours' || game === 'dragMinutes'
 }
 
-/** The Games that offer Hours. */
+/** The Games that offer Hours: all but Drag Minutes. */
 export function hasHours(game: Game): boolean {
-  return game === 'dragHours' || game === 'dragArrows'
+  return game !== 'dragMinutes'
 }
 
 /** The drag Games place 12 fixed tiles and have no minute step. */

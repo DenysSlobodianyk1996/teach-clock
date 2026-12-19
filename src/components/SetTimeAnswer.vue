@@ -4,8 +4,9 @@ import { useEventListener } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import NumberPad from './NumberPad.vue'
 import type { ClockTime } from '@/game/clockTime'
+import type { Hours } from '@/game/settings'
 import {
-  BOX_RANGE,
+  boxRange,
   canSubmit,
   clearBox,
   EMPTY_ENTRY,
@@ -21,9 +22,10 @@ import {
  * Hour and minute boxes, the number pad and Submit. Mount a fresh one per Task (`:key`).
  * Emits only a possible Clock Time; an impossible one shows an error and waits for a fix.
  * `disabled` ignores every key and button; `fill(time)` puts a Clock Time in the boxes.
+ * In `hours` 13–24 the hour is typed as the face writes it, 13–23 or 00.
  * A selected box shows its digits highlighted while the next digit would replace them.
  */
-const props = defineProps<{ disabled?: boolean }>()
+const props = defineProps<{ hours: Hours; disabled?: boolean }>()
 const emit = defineEmits<{ submit: [time: ClockTime] }>()
 
 const { t } = useI18n()
@@ -76,12 +78,22 @@ function focused(box: Box) {
   }
 }
 
-/** What a box shows: a lone minute digit reads as 0X once the Player leaves it. */
+/** What a box shows: a lone minute digit reads as 0X once the Player leaves it, as a lone 0 in the
+    hours of 13–24 reads as 00. */
 function shown(box: Box): string {
   const value = entry.value[box]
-  if (box === 'minute' && value.length === 1 && entry.value.selected !== 'minute')
-    return `0${value}`
-  return value
+  if (value.length !== 1 || entry.value.selected === box) return value
+  const padded = box === 'minute' || (props.hours === 24 && value === '0')
+  return padded ? `0${value}` : value
+}
+
+function range(box: Box): string {
+  const late = box === 'hour' && props.hours === 24
+  return t(late ? 'round.rangeLate' : 'round.range', { ...boxRange(box, props.hours) })
+}
+
+function error(box: Box): string {
+  return t(`round.errors.${box === 'hour' && props.hours === 24 ? 'hourLate' : box}`)
 }
 
 /** Whether a box shows its digits highlighted: selected, and the next digit replaces them. */
@@ -91,14 +103,14 @@ function marked(box: Box): boolean {
 
 /** Fills the boxes with a Clock Time ("Set correct answer"); the Player still submits. */
 function fill(time: ClockTime) {
-  edit(entryFor(time))
+  edit(entryFor(time, props.hours))
 }
 
 defineExpose({ fill })
 
 function submit() {
   if (!ready.value || props.disabled) return
-  const result = readEntry(entry.value)
+  const result = readEntry(entry.value, props.hours)
   if ('errors' in result) errors.value = result.errors
   else emit('submit', result.time)
 }
@@ -108,7 +120,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   if (props.disabled) return
   if (event.ctrlKey || event.metaKey || event.altKey) return
   if (/^[0-9]$/.test(event.key)) {
-    edit(pressDigit(entry.value, Number(event.key)))
+    edit(pressDigit(entry.value, Number(event.key), props.hours))
   } else if (event.key === 'Backspace' || event.key === 'Delete') {
     edit(clearBox(entry.value))
   } else if (event.key === 'ArrowLeft') {
@@ -148,19 +160,19 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
           <span class="digits">{{ shown(box) }}</span>
         </button>
         <span :id="rangeId(box)" class="range" :class="box">
-          {{ t('round.range', BOX_RANGE[box]) }}
+          {{ range(box) }}
         </span>
       </template>
       <!-- Always in the page; on a wide screen it covers the ranges and the room under them, so
            nothing moves when an error appears. -->
       <p class="error" role="alert">
-        <span v-for="box in errors" :key="box">{{ t(`round.errors.${box}`) }}</span>
+        <span v-for="box in errors" :key="box">{{ error(box) }}</span>
       </p>
     </div>
     <NumberPad
       class="pad"
       :disabled="disabled"
-      @digit="(d) => edit(pressDigit(entry, d))"
+      @digit="(d) => edit(pressDigit(entry, d, hours))"
       @clear="edit(clearBox(entry))"
     />
     <button class="btn submit" type="button" :disabled="!ready || disabled" @click="submit">

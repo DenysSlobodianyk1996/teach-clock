@@ -127,13 +127,13 @@ async function playDrag(page: Page, tx: Lookup, mode: Mode, what: string) {
 }
 
 /** Answers every Task of a clock Game: wrongly in Test, through the popup in Teach. */
-async function playClock(page: Page, tx: Lookup, game: Game, mode: Mode, what: string) {
+async function playClock(page: Page, tx: Lookup, game: Game, mode: Mode, what: string, hours?: 24) {
   const submit = page.getByRole('button', { name: tx('round.submit') })
   for (let n = 1; n <= TASKS; n++) {
     await expect(page.getByText(tx('round.progress', { n, total: TASKS }))).toBeVisible()
     if (game === 'setTime') {
-      // 12:01 is off the 5-minute step, so it is never the right time.
-      await page.keyboard.type('1201')
+      // 12:01 (00:01 in 13–24) is off the 5-minute step, so it is never the right time.
+      await page.keyboard.type(hours ? '0001' : '1201')
       await page.keyboard.press('Enter')
     } else {
       await submit.click()
@@ -252,17 +252,24 @@ for (const lang of LOCALES as readonly Locale[]) {
         }
       }
 
-      test('dragArrows in 13–24, played to its Summary, keeps its text inside', async ({
-        page,
-      }) => {
-        test.setTimeout(120_000)
-        const what = 'dragArrows 13–24'
-        await startGame(page, tx, 'dragArrows', 'teach', 24)
-        await playClock(page, tx, 'dragArrows', 'teach', what)
-        await expect(page).toHaveURL(/\/summary$/, { timeout: 10_000 })
-        await expect(page.getByRole('button', { name: tx('summary.playAgain') })).toBeVisible()
-        await expectInside(page, `${what}: the Summary`)
-      })
+      for (const game of ['dragArrows', 'setTime'] as const) {
+        test(`${game} in 13–24, played to its Summary, keeps its text inside`, async ({ page }) => {
+          test.setTimeout(120_000)
+          const what = `${game} 13–24`
+          await startGame(page, tx, game, 'teach', 24)
+          if (game === 'setTime') {
+            await page.keyboard.type('2415')
+            await page.keyboard.press('Enter')
+            await expect(page.getByText(tx('round.errors.hourLate'))).toBeVisible()
+            await expectInside(page, `${what}: the hour error`)
+            await page.getByRole('button', { name: tx('round.hours') }).click()
+          }
+          await playClock(page, tx, game, 'teach', what, 24)
+          await expect(page).toHaveURL(/\/summary$/, { timeout: 10_000 })
+          await expect(page.getByRole('button', { name: tx('summary.playAgain') })).toBeVisible()
+          await expectInside(page, `${what}: the Summary`)
+        })
+      }
 
       test('the right-answer toast keeps its text inside', async ({ page }) => {
         await startGame(page, tx, 'setTime', 'teach')

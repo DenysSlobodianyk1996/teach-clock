@@ -80,10 +80,13 @@ export default {
     minutes: 'Minuti',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to}, 00',
     clear: 'Cancella',
     submit: 'Controlla',
     errors: {
       hour: 'Ore: da 1 a 12',
+      hourLate: 'Ore: da 13 a 23, oppure 00',
       minute: 'Minuti: da 00 a 59',
     },
   },

@@ -165,6 +165,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
           v-if="round.game === 'setTime'"
           ref="answerPanel"
           :key="shownIndex"
+          :hours="round.hours"
           :disabled="busy"
           @submit="submit"
         />

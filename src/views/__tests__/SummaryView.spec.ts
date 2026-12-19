@@ -74,6 +74,7 @@ describe('Summary screen', () => {
         t('games.setTime.name'),
         t('modes.test.name'),
         t('levels.15.name'),
+        t('hours.12.name'),
       ].join(' · '),
     )
     expect(wrapper.findAll('.dots .dot.ok')).toHaveLength(8)

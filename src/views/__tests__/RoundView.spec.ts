@@ -6,7 +6,7 @@ import { mountScreen } from '@/test/mountScreen'
 import { usePlayerStore } from '@/stores/player'
 import { usePlayStore } from '@/stores/play'
 import { seededRandom } from '@/game/tasks'
-import type { Game, Mode } from '@/game/settings'
+import type { Game, Hours, Mode } from '@/game/settings'
 import { clockTime } from '@/game/clockTime'
 import { describeMistake } from '@/game/mistakes'
 import { t } from '@/test/i18n'
@@ -14,11 +14,11 @@ import { t } from '@/test/i18n'
 let wrapper: VueWrapper
 afterEach(() => wrapper.unmount())
 
-async function open(game: Game = 'setTime', mode: Mode = 'test') {
+async function open(game: Game = 'setTime', mode: Mode = 'test', hours: Hours = 12) {
   const screen = await mountScreen(RoundView, '/round', () => {
     usePlayerStore().setName('Оля')
     const play = usePlayStore()
-    play.settings = { game, mode, level: 15, hours: 12 }
+    play.settings = { game, mode, level: 15, hours }
     play.startRound(seededRandom(5))
   })
   wrapper = screen.wrapper
@@ -208,6 +208,21 @@ describe('Round screen, Set Time in Teach', () => {
     expect(wrapper.text()).toContain(t('round.progress', { n: 2, total: 10 }))
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
     expect(dotClasses().slice(0, 2)).toEqual(['help', 'now'])
+  })
+
+  it('in 13–24, shows 13–23 or 00 in the Round, the Hint, the boxes and after Set correct answer', async () => {
+    await open('setTime', 'teach', 24)
+    const correct = shownTime()
+    expect(correct).toMatch(/^(00|1[3-9]|2[0-3]):/)
+    expect(wrapper.find('.clock-side [data-circle24]').exists()).toBe(true)
+    await answer(correct.startsWith('13') ? '14:01' : '13:01')
+    expect(wrapper.get('[role="dialog"] .big-time').text()).toBe(correct)
+    await button(t('teach.setCorrect'))!.trigger('click')
+    const [hour, minute] = correct.split(':')
+    expect(wrapper.get(`[aria-label="${t('round.hours')}"]`).text()).toBe(hour)
+    expect(wrapper.get(`[aria-label="${t('round.minutes')}"]`).text()).toBe(minute)
+    await button(t('round.submit'))!.trigger('click')
+    expect(wrapper.get('[role="status"]').text()).toBe(t('teach.right'))
   })
 
   it('a right first try turns the dot green after the toast', async () => {

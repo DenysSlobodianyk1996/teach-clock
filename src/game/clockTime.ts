@@ -38,6 +38,13 @@ export function writtenHour(hour: number, hours: Hours): string {
   return hours === 24 ? String(hour === 12 ? 0 : hour + 12).padStart(2, '0') : String(hour)
 }
 
+/** The hour 1–12 that `hours` writes as `written`, or null when its face has no such hour (24, 12…). */
+export function readHour(written: number, hours: Hours): number | null {
+  if (hours === 12) return isValidHour(written) ? written : null
+  if (written === 0) return HOUR_RANGE.to
+  return Number.isInteger(written) && written >= 13 && written <= 23 ? written - 12 : null
+}
+
 /** The Clock Time as Hours writes it: 4:05 in 1–12; 16:05 or 00:15 in 13–24. */
 export function formatClockTime({ hour, minute }: ClockTime, hours: Hours): string {
   return `${writtenHour(hour, hours)}:${String(minute).padStart(2, '0')}`
