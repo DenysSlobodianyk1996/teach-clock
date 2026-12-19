@@ -1,4 +1,9 @@
-/** Clock Time: an hour 1–12 and a minute 0–59. No seconds, no 24-hour times. Plain TypeScript, no Vue. */
+/**
+ * Clock Time: what the hands show, an hour and a minute 0–59, no seconds. The hour is held as 1–12 in
+ * both Hours (the hands cannot tell 3:40 from 15:40); `writtenHour` gives the 13–23 or 00 of 13–24.
+ * Plain TypeScript, no Vue.
+ */
+import type { Hours } from './settings.ts'
 
 export interface ClockTime {
   readonly hour: number
@@ -25,9 +30,17 @@ export function clockTime(hour: number, minute: number): ClockTime {
   return { hour, minute }
 }
 
-/** `H:MM`, for example 4:05. */
-export function formatClockTime({ hour, minute }: ClockTime): string {
-  return `${hour}:${String(minute).padStart(2, '0')}`
+/**
+ * The hour 1–12 as the face and the digits write it. In 13–24 each is 12 later, and the one at the
+ * top is 00, never 24.
+ */
+export function writtenHour(hour: number, hours: Hours): string {
+  return hours === 24 ? String(hour === 12 ? 0 : hour + 12).padStart(2, '0') : String(hour)
+}
+
+/** The Clock Time as Hours writes it: 4:05 in 1–12; 16:05 or 00:15 in 13–24. */
+export function formatClockTime({ hour, minute }: ClockTime, hours: Hours): string {
+  return `${writtenHour(hour, hours)}:${String(minute).padStart(2, '0')}`
 }
 
 export function sameClockTime(a: ClockTime, b: ClockTime): boolean {

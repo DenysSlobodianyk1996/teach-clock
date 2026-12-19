@@ -7,7 +7,8 @@ export type Random = () => number
 
 /**
  * `count` different Clock Times whose minutes are multiples of the Level step. Drag Arrows never
- * uses 12:00: its hands start there, so an untouched clock is never a right Answer.
+ * uses 12:00: its hands start there, so an untouched clock is never a right Answer. Hours does not
+ * matter here: in 13–24 the same Clock Times are written 00:00–00:59 and 13:00–23:59.
  */
 export function generateClockTimes(
   game: Game,

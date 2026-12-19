@@ -99,6 +99,7 @@ export default {
       hourBetween:
         'La manecilla pequeña está entre los números {hour} y {next}: la hora es {hour}.',
       minuteZero: 'La manecilla grande señala el número 12: la hora exacta es {time}.',
+      minuteTop: 'La manecilla grande señala hacia arriba: la hora exacta es {time}.',
       minuteOn:
         'La manecilla grande señala el número {number}. Cuenta de 5 en 5: es el minuto {minute}.',
       minuteBetween:

@@ -1,29 +1,36 @@
 import { describe, expect, it } from 'vitest'
 import { clockTime } from '../clockTime'
 import { describeMistake } from '../mistakes'
+import type { Hours } from '../settings'
 
-/** The teaching line for answering `given` to a clock showing `answer`, both as H:MM. */
-function mistake(answer: string, given: string) {
+/** The teaching line for answering `given` to a clock showing `answer`, both Clock Times as H:MM. */
+function mistake(answer: string, given: string, hours: Hours = 12) {
   const [ah, am] = answer.split(':').map(Number) as [number, number]
   const [gh, gm] = given.split(':').map(Number) as [number, number]
-  return describeMistake(clockTime(ah, am), clockTime(gh, gm))
+  return describeMistake(clockTime(ah, am), clockTime(gh, gm), hours)
 }
 
 describe('describeMistake, wrong hour', () => {
   it('the next hour: the short hand has not reached it yet', () => {
-    expect(mistake('7:45', '8:45')).toEqual({ kind: 'hourAhead', params: { hour: 7, next: 8 } })
+    expect(mistake('7:45', '8:45')).toEqual({ kind: 'hourAhead', params: { hour: '7', next: '8' } })
   })
 
   it('wraps from 12 to 1', () => {
-    expect(mistake('12:30', '1:30')).toEqual({ kind: 'hourAhead', params: { hour: 12, next: 1 } })
+    expect(mistake('12:30', '1:30')).toEqual({
+      kind: 'hourAhead',
+      params: { hour: '12', next: '1' },
+    })
   })
 
   it('on the hour, the short hand points right at it', () => {
-    expect(mistake('7:00', '8:00')).toEqual({ kind: 'hourOn', params: { hour: 7 } })
+    expect(mistake('7:00', '8:00')).toEqual({ kind: 'hourOn', params: { hour: '7' } })
   })
 
   it('any other hour: the short hand sits between the hour and the next', () => {
-    expect(mistake('4:20', '2:20')).toEqual({ kind: 'hourBetween', params: { hour: 4, next: 5 } })
+    expect(mistake('4:20', '2:20')).toEqual({
+      kind: 'hourBetween',
+      params: { hour: '4', next: '5' },
+    })
   })
 })
 
@@ -57,8 +64,35 @@ describe('describeMistake, hands swapped or both wrong', () => {
   })
 
   it('anything else with both wrong names both hands', () => {
-    expect(mistake('4:20', '9:50')).toEqual({ kind: 'both', params: { hour: 4, minute: '20' } })
+    expect(mistake('4:20', '9:50')).toEqual({ kind: 'both', params: { hour: '4', minute: '20' } })
     // Minutes as on the clock's digits: 5:00 → (00).
-    expect(mistake('5:00', '12:01')).toEqual({ kind: 'both', params: { hour: 5, minute: '00' } })
+    expect(mistake('5:00', '12:01')).toEqual({ kind: 'both', params: { hour: '5', minute: '00' } })
+  })
+})
+
+describe('describeMistake in 13–24', () => {
+  it('names the hours as the face does, from 00 at the top to 23', () => {
+    expect(mistake('12:15', '3:15', 24)).toEqual({
+      kind: 'hourBetween',
+      params: { hour: '00', next: '13' },
+    })
+    expect(mistake('11:45', '12:45', 24)).toEqual({
+      kind: 'hourAhead',
+      params: { hour: '23', next: '00' },
+    })
+    expect(mistake('3:00', '4:00', 24)).toEqual({ kind: 'hourOn', params: { hour: '15' } })
+    expect(mistake('4:20', '9:50', 24)).toEqual({
+      kind: 'both',
+      params: { hour: '16', minute: '20' },
+    })
+  })
+
+  it('on the hour the long hand points at the top, as the face has no 12', () => {
+    expect(mistake('3:00', '3:30', 24)).toEqual({ kind: 'minuteTop', params: { time: '15:00' } })
+  })
+
+  it('still sees the hands swapped', () => {
+    // 15:00 read as 00:15.
+    expect(mistake('3:00', '12:15', 24)).toEqual({ kind: 'swapped', params: {} })
   })
 })

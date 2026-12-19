@@ -105,17 +105,32 @@ describe('Settings screen', () => {
     expect(wrapper.text()).toContain(t('settings.level'))
   })
 
-  it('shows Hours for Drag Hours only, with 1–12 checked', async () => {
+  it('shows Hours for Drag Hours and Drag Arrows only, with 1–12 checked', async () => {
     const { wrapper } = await open()
     expect(wrapper.text()).toContain(t('settings.hours'))
     const hours = wrapper.findAll('.hours label.choice b').map((b) => b.text())
     expect(hours).toEqual([t('hours.12.name'), t('hours.24.name')])
     expect(choice(wrapper, t('hours.12.name')).element.checked).toBe(true)
 
-    for (const game of ['dragMinutes', 'dragArrows', 'setTime'] as const) {
+    for (const game of ['dragMinutes', 'setTime'] as const) {
       await choice(wrapper, t(`games.${game}.name`)).setValue(true)
       expect(wrapper.text()).not.toContain(t('settings.hours'))
     }
+  })
+
+  it('in Drag Arrows shows Hours below Level, one choice shared with Drag Hours', async () => {
+    const { wrapper } = await open()
+    await choice(wrapper, t('hours.24.name')).setValue(true)
+    await choice(wrapper, t('games.dragArrows.name')).setValue(true)
+    expect(wrapper.findAll('fieldset > legend').map((legend) => legend.text())).toEqual([
+      t('settings.game'),
+      t('settings.mode'),
+      t('settings.level'),
+      t('settings.hours'),
+    ])
+    expect(choice(wrapper, t('hours.24.name')).element.checked).toBe(true)
+    await button(wrapper, t('settings.play')).trigger('click')
+    expect(usePlayStore().round).toMatchObject({ game: 'dragArrows', hours: 24 })
   })
 
   it("names the picked Hours in the Drag Hours card's description", async () => {

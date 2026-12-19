@@ -3,9 +3,12 @@ import { clockTime, formatClockTime, type ClockTime } from '../clockTime'
 import { dragHourHand, dragMinuteHand } from '../handDrag'
 import type { Level } from '../settings'
 
+/** A time as 1–12 writes it. */
+const written = (time: ClockTime) => formatClockTime(time, 12)
+
 /** Drags the Minute Hand through each pointer angle in turn, starting at `start`. */
 function minuteDrag(start: ClockTime, angles: number[], step: Level): string {
-  return formatClockTime(angles.reduce((time, a) => dragMinuteHand(time, a, step), start))
+  return written(angles.reduce((time, a) => dragMinuteHand(time, a, step), start))
 }
 
 describe('Minute Hand drag', () => {
@@ -18,7 +21,7 @@ describe('Minute Hand drag', () => {
     [1, 100, '4:17'],
     [1, 103, '4:17'],
   ])('snaps to the %i-minute step (pointer at %i°)', (step, angle, expected) => {
-    expect(formatClockTime(dragMinuteHand(clockTime(4, 0), angle, step))).toBe(expected)
+    expect(written(dragMinuteHand(clockTime(4, 0), angle, step))).toBe(expected)
   })
 
   it('rolls the hour forward when the hand passes 12 clockwise', () => {
@@ -47,14 +50,14 @@ describe('Hour Hand drag', () => {
     ['4:30', 30, '1:30'],
   ])('at %s, pointing at %i° picks the nearest drawn hour → %s', (start, angle, expected) => {
     const [h, m] = start.split(':').map(Number) as [number, number]
-    expect(formatClockTime(dragHourHand(clockTime(h, m), angle))).toBe(expected)
+    expect(written(dragHourHand(clockTime(h, m), angle))).toBe(expected)
   })
 
   it('gives an exact tie to the later hour', () => {
     // At :00 the hands for 3 and 4 sit at 90° and 120°.
-    expect(formatClockTime(dragHourHand(clockTime(9, 0), 105))).toBe('4:00')
+    expect(written(dragHourHand(clockTime(9, 0), 105))).toBe('4:00')
     // At :30 the hands for 11 and 12 sit at 345° and 15°.
-    expect(formatClockTime(dragHourHand(clockTime(9, 30), 0))).toBe('12:30')
+    expect(written(dragHourHand(clockTime(9, 30), 0))).toBe('12:30')
   })
 
   it('changes only the hour', () => {
@@ -64,7 +67,7 @@ describe('Hour Hand drag', () => {
   it('shows 1:30 the same whichever hand is set first', () => {
     const hourFirst = dragMinuteHand(dragHourHand(clockTime(12, 0), 30), 180, 15)
     const minutesFirst = dragHourHand(dragMinuteHand(clockTime(12, 0), 180, 15), 45)
-    expect(formatClockTime(hourFirst)).toBe('1:30')
-    expect(formatClockTime(minutesFirst)).toBe('1:30')
+    expect(written(hourFirst)).toBe('1:30')
+    expect(written(minutesFirst)).toBe('1:30')
   })
 })

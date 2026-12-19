@@ -96,6 +96,7 @@ export default {
       hourBetween:
         'Der kleine Zeiger steht zwischen {hour} und {next} – die Stunde ist also {hour}.',
       minuteZero: 'Der große Zeiger zeigt auf die Zahl 12 – es ist also genau {time}.',
+      minuteTop: 'Der große Zeiger zeigt nach oben – es ist also genau {time}.',
       minuteOn:
         'Der große Zeiger zeigt auf die Zahl {number}. Zähle in Fünferschritten: Das ergibt Minute {minute}.',
       minuteBetween:

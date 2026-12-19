@@ -2,7 +2,14 @@
 import { computed, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { angleAt, numberPositions, pointedPlace } from '@/game/clockFace'
-import { formatClockTime, handAngles, minutesBetween, type ClockTime } from '@/game/clockTime'
+import {
+  formatClockTime,
+  handAngles,
+  minutesBetween,
+  writtenHour,
+  type ClockTime,
+} from '@/game/clockTime'
+import type { Hours } from '@/game/settings'
 
 export type Hand = 'hour' | 'minute'
 
@@ -11,9 +18,13 @@ export type Hand = 'hour' | 'minute'
  * in Teach. `draggable` adds a grip to each hand tip: grabbing a hand and moving the pointer emits
  * `drag` with the pointer's angle, and the parent decides the new Clock Time. `pointed` lights up
  * where the hands point: the Minute Hand's tick and the Hour Hand's number, each in its hand's colour.
+ * In `hours` 13–24 the face shows 13–23 with 00 at the top, and the 24 Circle above the rim: the
+ * clock is then taller than wide, by the CSS variable `--clock-tall` (1 when square), so whoever
+ * sizes it by height divides by that.
  */
 const props = defineProps<{
   time: ClockTime
+  hours: Hours
   rim?: 'good'
   draggable?: boolean
   /** The hands turn smoothly to a new time, as when "Set correct answer" moves them. */
@@ -25,7 +36,17 @@ const emit = defineEmits<{ drag: [{ hand: Hand; angle: number }] }>()
 
 const { t } = useI18n()
 
-const numbers = numberPositions(66)
+const numbers = computed(() =>
+  numberPositions(66).map((place) => ({ ...place, text: writtenHour(place.n, props.hours) })),
+)
+
+/** The 24 Circle, resting on the rim above 00 so the hands never cover it. */
+const CIRCLE_24 = { y: -109, r: 10.5 }
+/** The viewBox: the face reaches 100 units from the pin every way; the circle adds room above only. */
+const view = computed(() => {
+  const above = props.hours === 24 ? 121 : 100
+  return { above, width: 200, height: above + 100 }
+})
 
 // The tick ring is one dashed circle: 60 short dashes, and 12 long ones on top.
 const TICK_RADIUS = 84
@@ -69,7 +90,9 @@ watch(
 )
 const turn = (hand: Hand) => ({ transform: `rotate(${angles.value[hand]}deg)` })
 const label = computed(() =>
-  t(props.draggable ? 'app.clockDrag' : 'app.clockShows', { time: formatClockTime(props.time) }),
+  t(props.draggable ? 'app.clockDrag' : 'app.clockShows', {
+    time: formatClockTime(props.time, props.hours),
+  }),
 )
 
 const svg = ref<SVGSVGElement>()
@@ -80,12 +103,12 @@ const lit = computed(() => {
   if (!props.pointed) return null
   const { tick, number } = pointedPlace(angles.value)
   return {
-    number: numbers[number - 1]!,
+    number: numbers.value[number - 1]!,
     tickStyle: { transform: `rotate(${tick * 6}deg)` },
   }
 })
 /** The numbers drawn plainly: all but the lit one, which goes on top of everything. */
-const plainNumbers = computed(() => numbers.filter(({ n }) => n !== lit.value?.number.n))
+const plainNumbers = computed(() => numbers.value.filter(({ n }) => n !== lit.value?.number.n))
 /** The blur behind the lit tick and number; unique per clock, as several can share a page. */
 const glowId = `glow-${useId()}`
 
@@ -104,9 +127,10 @@ function move(event: PointerEvent) {
   // A mouse let go outside the clock without us hearing it: the drag is over.
   if (event.pointerType === 'mouse' && event.buttons === 0) return release(event)
   const { box } = drag
+  const { above, width, height } = view.value
   const x = event.clientX - (box.left + box.width / 2)
-  const y = event.clientY - (box.top + box.height / 2)
-  if (Math.hypot(x, y) < (DEAD_ZONE * box.width) / 200) return
+  const y = event.clientY - (box.top + (box.height * above) / height)
+  if (Math.hypot(x, y) < (DEAD_ZONE * box.width) / width) return
   emit('drag', { hand: drag.hand, angle: angleAt(x, y) })
 }
 
@@ -120,8 +144,11 @@ function release(event: PointerEvent) {
     ref="svg"
     class="clock"
     :class="[rim && `rim-${rim}`, { draggable, animate, grabbing: !!dragging }]"
-    :style="animate && { '--wind': `${windSeconds}s` }"
-    viewBox="-100 -100 200 200"
+    :style="{
+      '--clock-tall': view.height / view.width,
+      ...(animate && { '--wind': `${windSeconds}s` }),
+    }"
+    :viewBox="`-100 ${-view.above} ${view.width} ${view.height}`"
     role="img"
     :aria-label="label"
     @pointermove="move"
@@ -130,6 +157,10 @@ function release(event: PointerEvent) {
     @lostpointercapture="release"
   >
     <circle class="c-face" r="94" />
+    <g v-if="hours === 24" data-circle24 pointer-events="none">
+      <circle class="c-circle24" :cy="CIRCLE_24.y" :r="CIRCLE_24.r" />
+      <text class="c-circle24-num" :y="CIRCLE_24.y">24</text>
+    </g>
     <circle
       class="c-tick"
       :r="TICK_RADIUS"
@@ -163,7 +194,9 @@ function release(event: PointerEvent) {
     </template>
     <!-- Without grips the numbers go under the hands; the thin hands leave them readable. -->
     <template v-if="!draggable">
-      <text v-for="{ n, x, y } in plainNumbers" :key="n" class="c-num" :x="x" :y="y">{{ n }}</text>
+      <text v-for="{ n, x, y, text } in plainNumbers" :key="n" class="c-num" :x="x" :y="y">
+        {{ text }}
+      </text>
     </template>
     <!-- The Minute Hand comes second, so it is on top where the hands cross. -->
     <g v-for="hand in HAND_ORDER" :key="hand" :data-hand="hand" :style="turn(hand)">
@@ -185,7 +218,9 @@ function release(event: PointerEvent) {
       </g>
       <!-- With grips every number goes over them (at 3:15 the Minute Hand's grip sits on the 3).
            Numbers ignore the pointer, so a press on one still grabs the grip beneath. -->
-      <text v-for="{ n, x, y } in plainNumbers" :key="n" class="c-num" :x="x" :y="y">{{ n }}</text>
+      <text v-for="{ n, x, y, text } in plainNumbers" :key="n" class="c-num" :x="x" :y="y">
+        {{ text }}
+      </text>
     </template>
     <!-- The lit number goes on top of everything. -->
     <template v-if="lit">
@@ -196,9 +231,9 @@ function release(event: PointerEvent) {
         :filter="`url(#${glowId})`"
         aria-hidden="true"
       >
-        {{ lit.number.n }}
+        {{ lit.number.text }}
       </text>
-      <text class="c-num lit" :x="lit.number.x" :y="lit.number.y">{{ lit.number.n }}</text>
+      <text class="c-num lit" :x="lit.number.x" :y="lit.number.y">{{ lit.number.text }}</text>
     </template>
     <circle class="c-pin" r="7" />
   </svg>

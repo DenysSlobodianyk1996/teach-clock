@@ -8,6 +8,7 @@ import ProgressDots from '@/components/ProgressDots.vue'
 import SummaryConfetti from '@/components/SummaryConfetti.vue'
 import { formatClockTime } from '@/game/clockTime'
 import { neighbours, shownNeighbours, tileValue } from '@/game/dragNumbers'
+import { hasHours, type Hours } from '@/game/settings'
 import { isNumbersSummary, type WrongTask } from '@/game/summary'
 import type { TileSet } from '@/game/dragNumbers'
 import { usePlayerStore } from '@/stores/player'
@@ -45,9 +46,7 @@ const details = computed(() => {
     t(`modes.${summary.mode}.name`),
   ]
   if (summary.level !== null) parts.push(t(`levels.${summary.level}.name`))
-  if (isNumbersSummary(summary) && summary.hours !== null) {
-    parts.push(t(`hours.${summary.hours}.name`))
-  }
+  if (hasHours(summary.game) && summary.hours) parts.push(t(`hours.${summary.hours}.name`))
   return parts.join(' · ')
 })
 
@@ -61,11 +60,11 @@ const nudge = computed(() => {
   return level ? t('summary.tryLevel', { level: t(`levels.${level}.name`) }) : t('summary.tryOther')
 })
 
-function clockPair({ answer, firstAnswer }: WrongTask) {
+function clockPair(hours: Hours, { answer, firstAnswer }: WrongTask) {
   return t('summary.pair', {
     caption: caption.value,
-    first: formatClockTime(firstAnswer),
-    answer: formatClockTime(answer),
+    first: formatClockTime(firstAnswer, hours),
+    answer: formatClockTime(answer, hours),
   })
 }
 
@@ -180,9 +179,9 @@ function toSettings() {
           :label="rightFace.label"
         />
         <ul v-else-if="!isNumbersSummary(summary)" class="right-clocks">
-          <li v-for="time in summary.right" :key="formatClockTime(time)">
-            <ClockFace class="small" :time="time" aria-hidden="true" />
-            <span>{{ formatClockTime(time) }}</span>
+          <li v-for="time in summary.right" :key="formatClockTime(time, summary.hours)">
+            <ClockFace class="small" :time="time" :hours="summary.hours" aria-hidden="true" />
+            <span>{{ formatClockTime(time, summary.hours) }}</span>
           </li>
         </ul>
       </section>
@@ -222,20 +221,24 @@ function toSettings() {
           </li>
         </ul>
         <ul v-else class="pairs">
-          <li v-for="task in summary.wrong" :key="formatClockTime(task.answer)" class="pair">
-            <span class="sr-only">{{ clockPair(task) }}</span>
+          <li
+            v-for="task in summary.wrong"
+            :key="formatClockTime(task.answer, summary.hours)"
+            class="pair"
+          >
+            <span class="sr-only">{{ clockPair(summary.hours, task) }}</span>
             <div class="side" aria-hidden="true">
-              <ClockFace class="pair-clock" :time="task.firstAnswer" />
+              <ClockFace class="pair-clock" :time="task.firstAnswer" :hours="summary.hours" />
               <span class="caption">{{ caption }}</span>
-              <s class="time">{{ formatClockTime(task.firstAnswer) }}</s>
+              <s class="time">{{ formatClockTime(task.firstAnswer, summary.hours) }}</s>
             </div>
             <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
             <div class="side" aria-hidden="true">
-              <ClockFace class="pair-clock" :time="task.answer" />
+              <ClockFace class="pair-clock" :time="task.answer" :hours="summary.hours" />
               <span class="caption">{{ t('summary.right') }}</span>
-              <b class="time good">{{ formatClockTime(task.answer) }}</b>
+              <b class="time good">{{ formatClockTime(task.answer, summary.hours) }}</b>
             </div>
           </li>
         </ul>
@@ -399,7 +402,7 @@ ul {
 }
 .small {
   width: 128px;
-  height: 128px;
+  height: auto;
 }
 .right-face {
   align-self: center;
@@ -431,7 +434,7 @@ ul {
 .pair-clock {
   flex: none;
   width: 140px;
-  height: 140px;
+  height: auto;
   margin-bottom: 6px;
 }
 .caption {
@@ -524,7 +527,6 @@ s.time {
   .pair-clock {
     grid-row: span 2;
     width: 120px;
-    height: 120px;
     margin-bottom: 0;
   }
   .caption {
@@ -543,7 +545,6 @@ s.time {
   }
   .small {
     width: 108px;
-    height: 108px;
   }
   .actions {
     flex-direction: column;

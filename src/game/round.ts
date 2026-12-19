@@ -41,6 +41,8 @@ export interface ClockRound {
   readonly game: ClockGame
   readonly mode: Settings['mode']
   readonly level: Settings['level']
+  /** How the face and the times are written; 1–12 in a Game with no Hours choice. */
+  readonly hours: Hours
   readonly tasks: readonly Task[]
   /** Index of the Task being played; equals `tasks.length` once the Round is finished. */
   readonly current: number
@@ -103,7 +105,7 @@ export function startRound({ game, mode, level, hours }: Settings, random: Rando
     firstAnswer: null,
     status: 'pending',
   }))
-  return { game, mode, level, tasks, current: 0 }
+  return { game, mode, level, hours: hasHours(game) ? hours : 12, tasks, current: 0 }
 }
 
 export function isFinished(round: Round): boolean {

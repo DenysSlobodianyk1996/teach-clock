@@ -87,6 +87,7 @@ export default {
       hourOn: 'The short hand points at {hour} — so the hour is {hour}.',
       hourBetween: 'The short hand is between {hour} and {next} — so the hour is {hour}.',
       minuteZero: 'The long hand points at 12 — so it’s {time} exactly.',
+      minuteTop: 'The long hand points at the top — so it’s {time} exactly.',
       minuteOn: 'The long hand points at {number}. Count in fives: that’s {minute} minutes.',
       minuteBetween:
         'The long hand is just past {number}. Count the small marks — that’s minute {minute}.',

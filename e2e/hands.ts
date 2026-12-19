@@ -9,11 +9,13 @@ export const HOUR_TIP = 45
 /** A page point at `angle` (0° at 12, clockwise) and `radius` clock units from the centre. */
 async function clockPoint(page: Page, angle: number, radius: number) {
   const box = (await page.locator('.clock-side svg.clock').boundingBox())!
+  // The face's own centre: in 13–24 the clock's box is taller, for the circle above the rim.
+  const pin = (await page.locator('.clock-side svg.clock .c-pin').boundingBox())!
   const scale = box.width / 200
   const rad = (angle * Math.PI) / 180
   return {
-    x: box.x + box.width / 2 + radius * scale * Math.sin(rad),
-    y: box.y + box.height / 2 - radius * scale * Math.cos(rad),
+    x: pin.x + pin.width / 2 + radius * scale * Math.sin(rad),
+    y: pin.y + pin.height / 2 - radius * scale * Math.cos(rad),
   }
 }
 
@@ -29,7 +31,7 @@ export async function drag(page: Page, radius: number, from: number, through: nu
   await page.mouse.up()
 }
 
-/** From 12:00, turns the Minute Hand clockwise to the target minutes, then the Hour Hand to its hour. */
+/** From the start, hands at the top, turns the Minute Hand clockwise to the target minutes, then the Hour Hand to its hour. */
 export async function setHands(page: Page, time: string) {
   const [hour, minute] = time.split(':').map(Number) as [number, number]
   const steps = Array.from({ length: minute * 2 }, (_, i) => (i + 1) * 3)

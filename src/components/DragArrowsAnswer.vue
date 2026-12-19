@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { formatClockTime, type ClockTime } from '@/game/clockTime'
+import type { Hours } from '@/game/settings'
 
 /**
  * The Drag Arrows answer side: the target Clock Time, which hand is which, and Submit.
  * Submit is always enabled: untouched hands are just a wrong Answer.
  */
-defineProps<{ target: ClockTime; disabled?: boolean }>()
+defineProps<{ target: ClockTime; hours: Hours; disabled?: boolean }>()
 const emit = defineEmits<{ submit: [] }>()
 
 const { t } = useI18n()
 </script>
 
 <template>
-  <div class="target">{{ formatClockTime(target) }}</div>
+  <div class="target">{{ formatClockTime(target, hours) }}</div>
   <ul class="legend">
     <li>
       <svg viewBox="0 0 60 20" aria-hidden="true">

@@ -35,6 +35,8 @@ interface Grouped<A> {
 export interface ClockSummary extends Grouped<ClockTime> {
   game: ClockGame
   level: Level
+  /** How the face and the times are written. */
+  hours: Hours
 }
 
 /** A drag Game: Answers are slots, and the face as the Player left it. */
@@ -67,7 +69,7 @@ export function summarize(round: Round): Summary {
       placements: [...round.slots],
     }
   }
-  return { game: round.game, level: round.level, ...group(round) }
+  return { game: round.game, level: round.level, hours: round.hours, ...group(round) }
 }
 
 /** The next smaller Level (15 → 5 → 1), or null at 1 minute and for the drag Games. */

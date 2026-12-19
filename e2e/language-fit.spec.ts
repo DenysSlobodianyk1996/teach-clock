@@ -70,12 +70,15 @@ async function toSettings(page: Page, tx: Lookup) {
   await expect(page.getByRole('button', { name: tx('settings.play') })).toBeVisible()
 }
 
-async function startGame(page: Page, tx: Lookup, game: Game, mode: Mode) {
+async function startGame(page: Page, tx: Lookup, game: Game, mode: Mode, hours?: 24) {
   await toSettings(page, tx)
   await page.getByRole('radio', { name: startingWith(tx(`games.${game}.name`)) }).check()
   await page.getByRole('radio', { name: startingWith(tx(`modes.${mode}.name`)) }).check()
   if (game === 'dragArrows' || game === 'setTime') {
     await page.getByRole('radio', { name: startingWith(tx('levels.5.name')) }).check()
+  }
+  if (hours) {
+    await page.getByRole('radio', { name: startingWith(tx(`hours.${hours}.name`)) }).check()
   }
   await page.getByRole('button', { name: tx('settings.play') }).click()
   await expect(page.locator('.round')).toBeVisible()
@@ -248,6 +251,18 @@ for (const lang of LOCALES as readonly Locale[]) {
           })
         }
       }
+
+      test('dragArrows in 13–24, played to its Summary, keeps its text inside', async ({
+        page,
+      }) => {
+        test.setTimeout(120_000)
+        const what = 'dragArrows 13–24'
+        await startGame(page, tx, 'dragArrows', 'teach', 24)
+        await playClock(page, tx, 'dragArrows', 'teach', what)
+        await expect(page).toHaveURL(/\/summary$/, { timeout: 10_000 })
+        await expect(page.getByRole('button', { name: tx('summary.playAgain') })).toBeVisible()
+        await expectInside(page, `${what}: the Summary`)
+      })
 
       test('the right-answer toast keeps its text inside', async ({ page }) => {
         await startGame(page, tx, 'setTime', 'teach')

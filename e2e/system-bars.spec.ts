@@ -149,6 +149,18 @@ test.describe('an upright 360 × 720 phone with system bars', () => {
 
   test.beforeEach(({ page }) => withSystemBars(page, UPRIGHT))
 
+  test('Settings with four sections, Drag Arrows: nothing to scroll, Back and Play clear', async ({
+    page,
+  }) => {
+    await toSettings(page)
+    await page.getByRole('radio', { name: startingWith(t('games.dragArrows.name')) }).check()
+    expect(
+      await page.locator('main').evaluate((m) => m.scrollHeight - m.clientHeight),
+      'nothing to scroll',
+    ).toBeLessThanOrEqual(0)
+    await expectInSafeArea(page, [page.locator('.settings .actions button')], UPRIGHT, 'Settings')
+  })
+
   for (const game of ['setTime', 'dragArrows', 'dragHours', 'dragMinutes'] as const) {
     test(`${game}: the header and the Round in the safe area, nothing to scroll`, async ({
       page,
