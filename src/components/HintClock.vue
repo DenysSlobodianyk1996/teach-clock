@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import ClockFace from './ClockFace.vue'
 import { formatClockTime, type ClockTime } from '@/game/clockTime'
+import type { Hours } from '@/game/settings'
 
 /** The Hint for the Clock Time Games: a small clock with its Lit Place, and the digits. */
-defineProps<{ time: ClockTime }>()
+defineProps<{ time: ClockTime; hours: Hours }>()
 </script>
 
 <template>
   <div class="correct">
-    <ClockFace class="small-clock" :time="time" pointed />
-    <div class="big-time">{{ formatClockTime(time) }}</div>
+    <ClockFace class="small-clock" :time="time" :hours="hours" pointed />
+    <div class="big-time">{{ formatClockTime(time, hours) }}</div>
   </div>
 </template>
 
@@ -21,7 +22,7 @@ defineProps<{ time: ClockTime }>()
 }
 .small-clock {
   width: 150px;
-  height: 150px;
+  height: auto;
 }
 .big-time {
   font:
@@ -35,7 +36,6 @@ defineProps<{ time: ClockTime }>()
   }
   .small-clock {
     width: 110px;
-    height: 110px;
   }
   .big-time {
     font-size: 48px;

@@ -33,13 +33,13 @@ const litNumbers = (wrapper: VueWrapper) => wrapper.findAll('.c-num.lit').map((n
 
 describe('ClockFace', () => {
   it('names the Clock Time it shows', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45), hours: 12 })
     expect(wrapper.attributes('role')).toBe('img')
     expect(wrapper.attributes('aria-label')).toBe(t('app.clockShows', { time: '7:45' }))
   })
 
   it('draws the numbers 1–12', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 0) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 0), hours: 12 })
     expect(wrapper.findAll('text').map((t) => t.text())).toEqual([
       '1',
       '2',
@@ -57,13 +57,13 @@ describe('ClockFace', () => {
   })
 
   it('turns the hands to the Clock Time, with the Hour Hand between numbers', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45), hours: 12 })
     expect(turn(wrapper, 'hour')).toBe('rotate(232.5deg)')
     expect(turn(wrapper, 'minute')).toBe('rotate(270deg)')
   })
 
   it('winds both hands together the shorter way, forward across 12', async () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(11, 55), animate: true })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(11, 55), hours: 12, animate: true })
     expect(wrapper.classes()).toContain('animate')
     await wrapper.setProps({ time: clockTime(12, 5) })
     expect(turn(wrapper, 'minute')).toBe('rotate(390deg)')
@@ -71,7 +71,7 @@ describe('ClockFace', () => {
   })
 
   it('never turns the hands in opposite directions', async () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 0), animate: true })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 0), hours: 12, animate: true })
     // 6:30 is 5½ hours back: the Minute Hand winds back 5½ turns, the Hour Hand 165°.
     await wrapper.setProps({ time: clockTime(6, 30) })
     expect(turn(wrapper, 'minute')).toBe('rotate(-1980deg)')
@@ -79,32 +79,32 @@ describe('ClockFace', () => {
   })
 
   it('jumps straight to the new time when not animating', async () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(11, 55) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(11, 55), hours: 12 })
     await wrapper.setProps({ time: clockTime(12, 5) })
     expect(turn(wrapper, 'minute')).toBe('rotate(30deg)')
     expect(turn(wrapper, 'hour')).toBe('rotate(2.5deg)')
   })
 
   it('lights nothing unless asked, as on Summary and popup clocks', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(7, 45), hours: 12 })
     expect(wrapper.find('[data-lit-tick]').exists()).toBe(false)
     expect(wrapper.find('.c-num.lit').exists()).toBe(false)
   })
 
   it('lights the minute tick and the hour number the hands point to', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(2, 55), pointed: true })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(2, 55), hours: 12, pointed: true })
     expect(litTick(wrapper)).toBe('rotate(330deg)')
     expect(litNumbers(wrapper)).toEqual(['2'])
   })
 
   it('at 3:15 lights both the tick at 3 and the number 3', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 15), pointed: true })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 15), hours: 12, pointed: true })
     expect(litTick(wrapper)).toBe('rotate(90deg)')
     expect(litNumbers(wrapper)).toEqual(['3'])
   })
 
   it('moves the lit places with the time', async () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 0), pointed: true })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 0), hours: 12, pointed: true })
     expect(litTick(wrapper)).toBe('rotate(0deg)')
     expect(litNumbers(wrapper)).toEqual(['12'])
     await wrapper.setProps({ time: clockTime(4, 20) })
@@ -113,11 +113,13 @@ describe('ClockFace', () => {
   })
 
   it('only animates when asked', () => {
-    expect(mountComponent(ClockFace, { time: clockTime(3, 0) }).classes()).not.toContain('animate')
+    expect(mountComponent(ClockFace, { time: clockTime(3, 0), hours: 12 }).classes()).not.toContain(
+      'animate',
+    )
   })
 
   it('has no grips and emits nothing when read-only', async () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 0) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 0), hours: 12 })
     expect(wrapper.find('.c-grip').exists()).toBe(false)
     await pointer(wrapper.find('[data-hand="minute"]'), 'pointerdown')
     await pointer(wrapper, 'pointermove', 200, 100)
@@ -125,10 +127,66 @@ describe('ClockFace', () => {
   })
 })
 
+describe('ClockFace in 13–24', () => {
+  it('draws 13–23 with 00 at the top, and 24 in a circle above the rim', () => {
+    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 5), hours: 24 })
+    expect(wrapper.findAll('.c-num').map((n) => n.text())).toEqual([
+      '13',
+      '14',
+      '15',
+      '16',
+      '17',
+      '18',
+      '19',
+      '20',
+      '21',
+      '22',
+      '23',
+      '00',
+    ])
+    expect(wrapper.get('[data-midnight]').text()).toBe('24')
+    expect(wrapper.attributes('aria-label')).toBe(t('app.clockShows', { time: '15:05' }))
+  })
+
+  it('has no 24 circle in 1–12', () => {
+    const wrapper = mountComponent(ClockFace, { time: clockTime(3, 5), hours: 12 })
+    expect(wrapper.find('[data-midnight]').exists()).toBe(false)
+    expect(wrapper.attributes('viewBox')).toBe('-100 -100 200 200')
+  })
+
+  it('lights 00 at the top, and the hour as the face writes it elsewhere', async () => {
+    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 15), hours: 24, pointed: true })
+    expect(litNumbers(wrapper)).toEqual(['00'])
+    expect(litTick(wrapper)).toBe('rotate(90deg)')
+    await wrapper.setProps({ time: clockTime(4, 20) })
+    expect(litNumbers(wrapper)).toEqual(['16'])
+  })
+
+  it('measures a drag from the pin, not from the middle of the box with the circle', async () => {
+    const wrapper = mountComponent(ClockFace, {
+      time: clockTime(12, 0),
+      hours: 24,
+      draggable: true,
+    })
+    // Drawn at 1 px a unit: the face is the lower 200 px, so the pin is 100 px above the bottom.
+    const [, , width, height] = wrapper.attributes('viewBox')!.split(' ').map(Number)
+    expect(height).toBeGreaterThan(200)
+    wrapper.element.getBoundingClientRect = () => DOMRect.fromRect({ width, height })
+    await pointer(wrapper.find('[data-grip="minute"] .c-grip'), 'pointerdown')
+    await pointer(wrapper, 'pointermove', 200, height! - 100)
+    expect(wrapper.emitted('drag')).toEqual([[{ hand: 'minute', angle: 90 }]])
+  })
+})
+
 describe('ClockFace with draggable hands', () => {
   /** A draggable clock drawn 200 px square at the page's top-left, so its centre is (100, 100). */
   function draggable(pointed = false) {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(12, 0), draggable: true, pointed })
+    const wrapper = mountComponent(ClockFace, {
+      time: clockTime(12, 0),
+      hours: 12,
+      draggable: true,
+      pointed,
+    })
     wrapper.element.getBoundingClientRect = () => DOMRect.fromRect({ width: 200, height: 200 })
     return wrapper
   }
@@ -226,7 +284,7 @@ describe('ClockFace with draggable hands', () => {
   })
 
   it('keeps the numbers under the hands on a clock without grips', () => {
-    const wrapper = mountComponent(ClockFace, { time: clockTime(1, 10) })
+    const wrapper = mountComponent(ClockFace, { time: clockTime(1, 10), hours: 12 })
     const hand = wrapper.get('[data-hand="hour"]').element
     for (const number of wrapper.findAll('.c-num'))
       expect(

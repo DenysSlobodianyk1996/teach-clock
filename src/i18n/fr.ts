@@ -102,6 +102,7 @@ export default {
       hourBetween:
         'La petite aiguille est entre les nombres {hour} et {next}\u00a0: l’heure est donc {hour}.',
       minuteZero: 'La grande aiguille montre le nombre 12\u00a0: l’heure exacte est donc {time}.',
+      minuteTop: 'La grande aiguille est tout en haut\u00a0: l’heure exacte est donc {time}.',
       minuteOn:
         'La grande aiguille montre le nombre {number}. Compte de 5 en 5\u00a0: c’est la minute {minute}.',
       minuteBetween:

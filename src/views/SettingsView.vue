@@ -293,6 +293,37 @@ h1 {
     min-height: 48px;
   }
 }
+/* Shorter still, or with the Game cards two by two (a row more): tighter, for Drag Arrows' four sections. */
+@media (min-width: 769px) and (max-width: 1100px) and (min-height: 501px) and (max-height: 760px) and (orientation: landscape),
+  (min-width: 1101px) and (min-height: 501px) and (max-height: 640px) {
+  .settings {
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .group legend {
+    margin-bottom: 2px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .row :deep(.choice) {
+    min-height: 44px;
+    padding: 2px 12px;
+  }
+  .row :deep(.text) {
+    gap: 0;
+  }
+  .row :deep(.choice svg) {
+    width: 36px;
+    height: 36px;
+  }
+  .actions .btn {
+    min-height: 44px;
+  }
+}
 
 @media (--phone) {
   .settings {
@@ -379,6 +410,38 @@ h1 {
     justify-content: center;
     padding: 8px 6px;
     text-align: center;
+  }
+  /* A short phone: four sections (Drag Arrows) fit 360 × 640 with the Footer, and the cards keep one
+     size whichever Game is picked. Up to 820 px, as system bars take about 80 of a taller screen. */
+  @media (max-height: 820px) {
+    .settings {
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+    h1 {
+      font-size: 20px;
+    }
+    .group legend {
+      margin-bottom: 4px;
+    }
+    .row {
+      gap: 8px;
+    }
+    .games :deep(.choice),
+    .modes :deep(.choice) {
+      min-height: 48px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+    .levels :deep(.choice),
+    .hours :deep(.choice) {
+      min-height: 44px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+    .actions .btn {
+      min-height: 52px;
+    }
   }
   /* Back and Play share the row equally, so both fit a 360 px phone. */
   .actions .btn {

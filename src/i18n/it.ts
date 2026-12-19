@@ -98,6 +98,7 @@ export default {
       hourOn: 'La lancetta piccola indica il numero {hour}: quindi l’ora è {hour}.',
       hourBetween: 'La lancetta piccola è tra i numeri {hour} e {next}: quindi l’ora è {hour}.',
       minuteZero: 'La lancetta grande indica il numero 12: quindi l’ora esatta è {time}.',
+      minuteTop: 'La lancetta grande è in alto: quindi l’ora esatta è {time}.',
       minuteOn:
         'La lancetta grande indica il numero {number}. Conta di 5 in 5: è il minuto {minute}.',
       minuteBetween:

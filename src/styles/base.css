@@ -151,6 +151,20 @@ input {
   /* In Drag Arrows the numbers sit over the grips; a press on one must reach the grip. */
   pointer-events: none;
 }
+/* 13–24: the 24 in its circle above the rim, drawn like the face. */
+.c-midnight {
+  fill: var(--face);
+  stroke: var(--rim);
+  stroke-width: 2;
+}
+.c-midnight-num {
+  fill: var(--num);
+  font:
+    900 13px 'Nunito',
+    sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 /* Both hands are thin, so a number they cross stays readable; they differ by length and colour. */
 .c-hour {
   stroke: var(--hour);

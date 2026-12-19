@@ -1,11 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import { clockTime, formatClockTime, handAngles, minutesBetween, sameClockTime } from '../clockTime'
+import {
+  clockTime,
+  formatClockTime,
+  handAngles,
+  minutesBetween,
+  sameClockTime,
+  writtenHour,
+} from '../clockTime'
 
 describe('Clock Time', () => {
   it('formats as H:MM with two-digit minutes', () => {
-    expect(formatClockTime(clockTime(4, 5))).toBe('4:05')
-    expect(formatClockTime(clockTime(12, 30))).toBe('12:30')
-    expect(formatClockTime(clockTime(7, 0))).toBe('7:00')
+    expect(formatClockTime(clockTime(4, 5), 12)).toBe('4:05')
+    expect(formatClockTime(clockTime(12, 30), 12)).toBe('12:30')
+    expect(formatClockTime(clockTime(7, 0), 12)).toBe('7:00')
+  })
+
+  it('writes the hours of 13–24 on two digits: 15:05, and 00 at the top, never 24', () => {
+    expect(formatClockTime(clockTime(3, 5), 24)).toBe('15:05')
+    expect(formatClockTime(clockTime(1, 0), 24)).toBe('13:00')
+    expect(formatClockTime(clockTime(11, 59), 24)).toBe('23:59')
+    expect(formatClockTime(clockTime(12, 15), 24)).toBe('00:15')
+  })
+
+  it('writes the hours as the face shows them', () => {
+    expect([12, 1, 3, 11].map((hour) => writtenHour(hour, 12))).toEqual(['12', '1', '3', '11'])
+    expect([12, 1, 3, 11].map((hour) => writtenHour(hour, 24))).toEqual(['00', '13', '15', '23'])
   })
 
   it('rejects hours outside 1–12 and minutes outside 0–59', () => {
