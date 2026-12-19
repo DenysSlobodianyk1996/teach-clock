@@ -126,6 +126,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
             :hours="round.hours"
             :rim="rim"
             :pointed="round.mode === 'teach'"
+            :minute-circles="round.mode === 'teach' ? 'shown' : 'room'"
           />
           <!-- A fresh clock per Task, so a drag still held from the last Task does not carry over. -->
           <ClockFace
@@ -137,6 +138,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
             :rim="rim"
             draggable
             :pointed="round.mode === 'teach'"
+            :minute-circles="round.mode === 'teach' ? 'shown' : 'room'"
             :animate="helping"
             @drag="dragHand"
           />
@@ -165,6 +167,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
           v-if="round.game === 'setTime'"
           ref="answerPanel"
           :key="shownIndex"
+          :hours="round.hours"
           :disabled="busy"
           @submit="submit"
         />
@@ -230,7 +233,8 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
 }
 .toast-status {
   position: absolute;
-  bottom: 4%;
+  /* Over the whole bottom Minute Circle, so none of it shows under the toast. */
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -260,13 +264,12 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
   width: min(100%, 41vw);
   width: min(100%, 41cqi);
   height: auto;
-  aspect-ratio: 1 / var(--clock-tall);
+  aspect-ratio: 1;
 }
-/* A wide, low window: the clock also fits the height under the dots. In 13–24 it is taller than
-   wide (--clock-tall, ClockFace). */
+/* A wide, low window: the clock also fits the height under the dots. */
 @supports (width: 1cqh) {
   .clock {
-    width: min(100%, 41cqi, max(200px, (100cqh - 140px) / var(--clock-tall)));
+    width: min(100%, 41cqi, max(200px, 100cqh - 140px));
   }
 }
 .answer-side {
@@ -327,20 +330,20 @@ h1 {
   .setTime .clock {
     width: clamp(
       150px,
-      (100vh - var(--inset-top) - var(--inset-bottom) - 482px) / var(--clock-tall),
+      100vh - var(--inset-top) - var(--inset-bottom) - 482px,
       100%
     );
   }
   .dragArrows .clock {
     width: clamp(
       150px,
-      (100vh - var(--inset-top) - var(--inset-bottom) - 358px) / var(--clock-tall),
+      100vh - var(--inset-top) - var(--inset-bottom) - 358px,
       100%
     );
   }
   @supports (width: 1cqw) {
     .play .clock {
-      width: min(100cqw, 100cqh / var(--clock-tall));
+      width: min(100cqw, 100cqh);
     }
   }
   /* No room for the question on a phone; keep it for screen readers. */

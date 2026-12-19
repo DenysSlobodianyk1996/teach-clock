@@ -15,6 +15,11 @@ describe('HintClock', () => {
     expect(wrapper.text()).toContain('7:15')
   })
 
+  it('shows the Minute Circles the teaching line names', () => {
+    wrapper = mountComponent(HintClock, { time: clockTime(7, 15), hours: 12 })
+    expect(wrapper.findAll('[data-minute-circle]')).toHaveLength(12)
+  })
+
   it('in 13–24 shows the 13–24 face and writes the hour after midnight 00', () => {
     wrapper = mountComponent(HintClock, { time: clockTime(12, 15), hours: 24 })
     expect(wrapper.find('[data-circle24]').exists()).toBe(true)

@@ -105,7 +105,7 @@ export function startRound({ game, mode, level, hours }: Settings, random: Rando
     firstAnswer: null,
     status: 'pending',
   }))
-  return { game, mode, level, hours: hasHours(game) ? hours : 12, tasks, current: 0 }
+  return { game, mode, level, hours, tasks, current: 0 }
 }
 
 export function isFinished(round: Round): boolean {

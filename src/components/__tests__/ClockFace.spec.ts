@@ -178,6 +178,55 @@ describe('ClockFace in 13–24', () => {
   })
 })
 
+describe('ClockFace with the Minute Circles', () => {
+  const circles = (wrapper: VueWrapper) =>
+    wrapper.findAll('[data-minute-circle]').map((c) => c.text())
+  const MINUTES = ['05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']
+  const size = (wrapper: VueWrapper) => wrapper.attributes('viewBox')
+
+  it('in 1–12 shows the minutes by each number, 00 at the top', () => {
+    const wrapper = mountComponent(ClockFace, {
+      time: clockTime(3, 40),
+      hours: 12,
+      minuteCircles: 'shown',
+    })
+    expect(circles(wrapper)).toEqual([...MINUTES, '00'])
+  })
+
+  it('in 13–24 shows 05–55, the 24 Circle keeping the top', () => {
+    const wrapper = mountComponent(ClockFace, {
+      time: clockTime(3, 40),
+      hours: 24,
+      minuteCircles: 'shown',
+    })
+    expect(circles(wrapper)).toEqual(MINUTES)
+    expect(wrapper.get('[data-circle24]').text()).toBe('24')
+  })
+
+  it.each([12, 24] as const)(
+    'with room only, in %i, draws none and stays the same size',
+    (hours) => {
+      const open = (minuteCircles?: 'shown' | 'room') =>
+        mountComponent(ClockFace, { time: clockTime(3, 40), hours, minuteCircles })
+      expect(circles(open('room'))).toEqual([])
+      expect(size(open('room'))).toBe(size(open('shown')))
+      expect(size(open('room'))).not.toBe(size(open()))
+      expect(circles(open())).toEqual([])
+    },
+  )
+
+  it('never lets a circle catch the pointer', () => {
+    const wrapper = mountComponent(ClockFace, {
+      time: clockTime(3, 40),
+      hours: 12,
+      minuteCircles: 'shown',
+      draggable: true,
+    })
+    const circle = wrapper.get('[data-minute-circle]').element
+    expect(circle.closest('[pointer-events="none"]')).not.toBeNull()
+  })
+})
+
 describe('ClockFace with draggable hands', () => {
   /** A draggable clock drawn 200 px square at the page's top-left, so its centre is (100, 100). */
   function draggable(pointed = false) {

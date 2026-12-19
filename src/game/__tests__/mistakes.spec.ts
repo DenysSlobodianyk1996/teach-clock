@@ -39,18 +39,25 @@ describe('describeMistake, wrong minutes', () => {
     expect(mistake('4:00', '4:30')).toEqual({ kind: 'minuteZero', params: { time: '4:00' } })
   })
 
-  it('on a number: count in fives', () => {
-    expect(mistake('4:20', '4:40')).toEqual({ kind: 'minuteOn', params: { number: 4, minute: 20 } })
+  it('on a number: names its Minute Circle, in two digits, and the minutes as said', () => {
+    expect(mistake('4:20', '4:40')).toEqual({
+      kind: 'minuteOn',
+      params: { circle: '20', minute: 20 },
+    })
+    expect(mistake('4:05', '4:40')).toEqual({
+      kind: 'minuteOn',
+      params: { circle: '05', minute: 5 },
+    })
   })
 
-  it('past a number: count the small marks from it, with 12 before 5 minutes', () => {
+  it('past a number: count the small marks from its Minute Circle, 00 before 5 minutes', () => {
     expect(mistake('4:23', '4:20')).toEqual({
       kind: 'minuteBetween',
-      params: { number: 4, minute: 23 },
+      params: { circle: '20', minute: 23 },
     })
     expect(mistake('4:03', '4:00')).toEqual({
       kind: 'minuteBetween',
-      params: { number: 12, minute: 3 },
+      params: { circle: '00', minute: 3 },
     })
   })
 })
@@ -89,6 +96,17 @@ describe('describeMistake in 13–24', () => {
 
   it('on the hour the long hand points at the top, as the face has no 12', () => {
     expect(mistake('3:00', '3:30', 24)).toEqual({ kind: 'minuteTop', params: { time: '15:00' } })
+  })
+
+  it('names the Minute Circles as in 1–12, the top one 00', () => {
+    expect(mistake('3:40', '3:20', 24)).toEqual({
+      kind: 'minuteOn',
+      params: { circle: '40', minute: 40 },
+    })
+    expect(mistake('12:04', '12:20', 24)).toEqual({
+      kind: 'minuteBetween',
+      params: { circle: '00', minute: 4 },
+    })
   })
 
   it('still sees the hands swapped', () => {

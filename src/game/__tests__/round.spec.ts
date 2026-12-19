@@ -50,7 +50,7 @@ describe('Round', () => {
     expect(dragMinutes.tasks).toHaveLength(12)
   })
 
-  it('keeps Hours in Drag Hours and Drag Arrows', () => {
+  it('keeps Hours in every Game but Drag Minutes', () => {
     const late = startRound(
       { game: 'dragHours', mode: 'teach', level: 1, hours: 24 },
       seededRandom(1),
@@ -63,9 +63,8 @@ describe('Round', () => {
     expect(minutes.hours).toBeNull()
     const arrows = startRound({ ...SET_TIME_TEST, game: 'dragArrows', hours: 24 }, seededRandom(1))
     expect(arrows.hours).toBe(24)
-    // Set Time has no Hours choice: one left at 13–24 by another Game does not reach it.
     const setTime = startRound({ ...SET_TIME_TEST, hours: 24 }, seededRandom(1))
-    expect(setTime.hours).toBe(12)
+    expect(setTime.hours).toBe(24)
   })
 
   it('carries Hours into the Summary', () => {

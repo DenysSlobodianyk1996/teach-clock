@@ -51,6 +51,8 @@ const TEXT_PAIRS: [text: string, background: string][] = [
   ['--pop-ink', '--pop'],
   ['--num', '--face'],
   ['--tile-ink', '--tile'],
+  // The Minute Circle's digits on the circle.
+  ['--minute-circle-ink', '--minute-circle'],
   // The Hour Badge's digit, on the bare face around its soft circle.
   ['--tick', '--face'],
 ]

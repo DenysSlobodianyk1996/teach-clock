@@ -70,10 +70,13 @@ export default {
     minutes: 'Minutes',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to}, 00',
     clear: 'Clear',
     submit: 'Check',
     errors: {
       hour: 'Hours go from 1 to 12',
+      hourLate: 'Hours go from 13 to 23, or 00',
       minute: 'Minutes go from 00 to 59',
     },
   },
@@ -88,9 +91,9 @@ export default {
       hourBetween: 'The short hand is between {hour} and {next} — so the hour is {hour}.',
       minuteZero: 'The long hand points at 12 — so it’s {time} exactly.',
       minuteTop: 'The long hand points at the top — so it’s {time} exactly.',
-      minuteOn: 'The long hand points at {number}. Count in fives: that’s {minute} minutes.',
+      minuteOn: 'The long hand points at {circle} — that’s {minute} minutes.',
       minuteBetween:
-        'The long hand is just past {number}. Count the small marks — that’s minute {minute}.',
+        'The long hand is just past {circle}. Count the small marks from there — that’s minute {minute}.',
       swapped: 'Don’t mix up the hands: the short one shows the hours, the long one the minutes.',
       both: 'The short hand shows the hours ({hour}) and the long hand the minutes ({minute}).',
     },

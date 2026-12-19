@@ -2,16 +2,18 @@
 import { t } from './i18n.ts'
 import type { Page } from '@playwright/test'
 
-/** The clock's SVG is 200 units across; the grips sit at these distances from the centre. */
+/** In the clock's SVG units; the grips sit at these distances from the centre. */
 export const MINUTE_TIP = 70
 export const HOUR_TIP = 45
 
 /** A page point at `angle` (0° at 12, clockwise) and `radius` clock units from the centre. */
-async function clockPoint(page: Page, angle: number, radius: number) {
-  const box = (await page.locator('.clock-side svg.clock').boundingBox())!
-  // The face's own centre: in 13–24 the clock's box is taller, for the circle above the rim.
-  const pin = (await page.locator('.clock-side svg.clock .c-pin').boundingBox())!
-  const scale = box.width / 200
+export async function clockPoint(page: Page, angle: number, radius: number) {
+  const clock = page.locator('.clock-side svg.clock')
+  const box = (await clock.boundingBox())!
+  // The face's own centre: the clock's box also holds the circles outside the rim.
+  const pin = (await clock.locator('.c-pin').boundingBox())!
+  const units = await clock.evaluate((svg: SVGSVGElement) => svg.viewBox.baseVal.width)
+  const scale = box.width / units
   const rad = (angle * Math.PI) / 180
   return {
     x: pin.x + pin.width / 2 + radius * scale * Math.sin(rad),

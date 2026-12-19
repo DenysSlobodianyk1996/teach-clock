@@ -7,6 +7,7 @@ import {
   handAngles,
   minutesBetween,
   writtenHour,
+  writtenMinute,
   type ClockTime,
 } from '@/game/clockTime'
 import type { Hours } from '@/game/settings'
@@ -18,9 +19,10 @@ export type Hand = 'hour' | 'minute'
  * in Teach. `draggable` adds a grip to each hand tip: grabbing a hand and moving the pointer emits
  * `drag` with the pointer's angle, and the parent decides the new Clock Time. `pointed` lights up
  * where the hands point: the Minute Hand's tick and the Hour Hand's number, each in its hand's colour.
- * In `hours` 13–24 the face shows 13–23 with 00 at the top, and the 24 Circle above the rim: the
- * clock is then taller than wide, by the CSS variable `--clock-tall` (1 when square), so whoever
- * sizes it by height divides by that.
+ * In `hours` 13–24 the face shows 13–23 with 00 at the top, and the 24 Circle above the rim.
+ * `minuteCircles` leaves room all round the rim, and `shown` puts the Minute Circles there; with
+ * `room` there are none, so the clock is the same size in Test as in Teach.
+ * With that room the clock is square; without it the 13–24 clock is taller than wide.
  */
 const props = defineProps<{
   time: ClockTime
@@ -31,6 +33,7 @@ const props = defineProps<{
   animate?: boolean
   /** Light up the minute tick and hour number the hands point to, as in Set Time and Drag Arrows. */
   pointed?: boolean
+  minuteCircles?: 'shown' | 'room'
 }>()
 const emit = defineEmits<{ drag: [{ hand: Hand; angle: number }] }>()
 
@@ -42,10 +45,24 @@ const numbers = computed(() =>
 
 /** The 24 Circle, resting on the rim above 00 so the hands never cover it. */
 const CIRCLE_24 = { y: -109, r: 10.5 }
-/** The viewBox: the face reaches 100 units from the pin every way; the circle adds room above only. */
+/** The Minute Circles, just off the rim. */
+const MINUTE_CIRCLE = { distance: 111, r: 10 }
+/** One by each number, 00 at the top; in 13–24 the 24 Circle has that place. */
+const minutePlaces = computed(() =>
+  props.minuteCircles === 'shown'
+    ? numberPositions(MINUTE_CIRCLE.distance)
+        .filter(({ n }) => props.hours === 12 || n !== 12)
+        .map((place) => ({ ...place, text: writtenMinute((place.n % 12) * 5) }))
+    : [],
+)
+/**
+ * The viewBox: the face reaches 100 units from the pin every way, the circles 121. The 24 Circle
+ * alone adds room above only.
+ */
 const view = computed(() => {
-  const above = props.hours === 24 ? 121 : 100
-  return { above, width: 200, height: above + 100 }
+  const around = props.minuteCircles ? 121 : 100
+  const above = props.hours === 24 ? 121 : around
+  return { above, left: -around, width: 2 * around, height: above + around }
 })
 
 // The tick ring is one dashed circle: 60 short dashes, and 12 long ones on top.
@@ -143,12 +160,12 @@ function release(event: PointerEvent) {
   <svg
     ref="svg"
     class="clock"
-    :class="[rim && `rim-${rim}`, { draggable, animate, grabbing: !!dragging }]"
-    :style="{
-      '--clock-tall': view.height / view.width,
-      ...(animate && { '--wind': `${windSeconds}s` }),
-    }"
-    :viewBox="`-100 ${-view.above} ${view.width} ${view.height}`"
+    :class="[
+      rim && `rim-${rim}`,
+      { draggable, animate, grabbing: !!dragging, roomy: !!minuteCircles },
+    ]"
+    :style="animate && { '--wind': `${windSeconds}s` }"
+    :viewBox="`${view.left} ${-view.above} ${view.width} ${view.height}`"
     role="img"
     :aria-label="label"
     @pointermove="move"
@@ -156,7 +173,14 @@ function release(event: PointerEvent) {
     @pointercancel="release"
     @lostpointercapture="release"
   >
+    <circle v-if="minuteCircles" class="shadow" cy="7" r="100" />
     <circle class="c-face" r="94" />
+    <g v-if="minutePlaces.length" pointer-events="none">
+      <g v-for="{ n, x, y, text } in minutePlaces" :key="n" data-minute-circle>
+        <circle class="c-minute-circle" :cx="x" :cy="y" :r="MINUTE_CIRCLE.r" />
+        <text class="c-minute-circle-num" :x="x" :y="y">{{ text }}</text>
+      </g>
+    </g>
     <g v-if="hours === 24" data-circle24 pointer-events="none">
       <circle class="c-circle24" :cy="CIRCLE_24.y" :r="CIRCLE_24.r" />
       <text class="c-circle24-num" :y="CIRCLE_24.y">24</text>
@@ -244,6 +268,13 @@ function release(event: PointerEvent) {
   display: block;
   overflow: visible;
   filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.14));
+}
+/* With circles round the rim only the face throws the shadow, not each circle. */
+.roomy {
+  filter: none;
+}
+.shadow {
+  fill: rgba(0, 0, 0, 0.14);
 }
 .c-face {
   transition: stroke 0.2s;

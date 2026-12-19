@@ -74,6 +74,7 @@ describe('Summary screen', () => {
         t('games.setTime.name'),
         t('modes.test.name'),
         t('levels.15.name'),
+        t('hours.12.name'),
       ].join(' · '),
     )
     expect(wrapper.findAll('.dots .dot.ok')).toHaveLength(8)
@@ -111,6 +112,7 @@ describe('Summary screen', () => {
     expect(wrong.get('s').text()).toBe('00:59')
     expect(wrong.get('b').text()).toBe(written[0])
     expect(wrapper.findAll('svg.clock [data-circle24]')).toHaveLength(11)
+    expect(wrapper.find('[data-minute-circle]').exists()).toBe(false)
   })
 
   it('shows Right Tasks as small clocks', async () => {
