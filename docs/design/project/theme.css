@@ -15,6 +15,9 @@
   --num: #2a2633;
   --hour: #e5604b;
   --minute: #11727a;
+  /* The Minute Circles and their digits. */
+  --minute-circle: #d9e5df;
+  --minute-circle-ink: #0e676e;
   --pin: #2a2633;
   --accent: #f2b84b;
   --accent-ink: #2a2214;
@@ -56,6 +59,8 @@
   --face: #f1e6cf;
   --rim: #d9a441;
   --minute: #157f86;
+  --minute-circle: #23434c;
+  --minute-circle-ink: #8fd4d7;
   --accent: #f0b444;
   --tile: #f1e6cf;
   --good: #7fd49a;
@@ -108,6 +113,16 @@
 
 /* ---------- clock ---------- */
 .clock { display: block; overflow: visible; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.14)); }
+/* A Round's clock in Drag Arrows and Set Time, and the Hint's: room for circles round the rim (viewBox 242 across),
+   the same in both Modes; only the face throws the shadow, not each circle. */
+.clock.roomy { filter: none; }
+.c-shadow { fill: rgba(0, 0, 0, 0.14); }
+/* 13–24: the 24 Circle above the rim, drawn like the face. */
+.c-circle24 { fill: var(--face); stroke: var(--rim); stroke-width: 2; }
+.c-circle24-num { fill: var(--num); font: 900 13px "Nunito", sans-serif; text-anchor: middle; dominant-baseline: central; }
+/* The Minute Circles outside the rim, in the Minute Hand's hue (Teach only). */
+.c-minute-circle { fill: var(--minute-circle); }
+.c-minute-circle-num { fill: var(--minute-circle-ink); font: 900 14.5px "Nunito", sans-serif; text-anchor: middle; dominant-baseline: central; }
 .c-face { fill: var(--face); stroke: var(--rim); stroke-width: 7; }
 .c-tick { fill: none; stroke: var(--tick); stroke-width: 4; opacity: 0.45; }
 .c-tick5 { fill: none; stroke: var(--tick); stroke-width: 9; }
