@@ -16,6 +16,7 @@ import {
   MINUTE_RANGE,
   readHour,
   writtenHour,
+  writtenMinute,
   type ClockTime,
 } from './clockTime'
 import type { Hours } from './settings'
@@ -95,7 +96,7 @@ export function readEntry(entry: TimeEntry, hours: Hours): { time: ClockTime } |
 export function entryFor({ hour, minute }: ClockTime, hours: Hours): TimeEntry {
   return {
     hour: writtenHour(hour, hours),
-    minute: String(minute).padStart(MAX_DIGITS, '0'),
+    minute: writtenMinute(minute),
     selected: 'minute',
     replace: true,
   }

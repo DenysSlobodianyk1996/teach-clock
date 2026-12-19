@@ -78,6 +78,29 @@ describe('Round screen Lit Place, shown in Teach only', () => {
   })
 })
 
+describe('Round screen, Minute Circles', () => {
+  const circles = () => wrapper.findAll('.clock-side [data-minute-circle]').map((c) => c.text())
+  const clockSize = () => wrapper.get('.clock-side svg.clock').attributes('viewBox')
+
+  it.each([
+    ['setTime', 12],
+    ['setTime', 24],
+    ['dragArrows', 12],
+    ['dragArrows', 24],
+  ] as const)(
+    '%s in %i: shown in Teach, not in Test, the clock the same size',
+    async (game, hours) => {
+      await open(game, 'teach', hours)
+      expect(circles()).toHaveLength(hours === 12 ? 12 : 11)
+      const size = clockSize()
+      wrapper.unmount()
+      await open(game, 'test', hours)
+      expect(circles()).toEqual([])
+      expect(clockSize()).toBe(size)
+    },
+  )
+})
+
 describe('Round screen, Set Time', () => {
   it('shows a clock and asks what time it is', async () => {
     await open()

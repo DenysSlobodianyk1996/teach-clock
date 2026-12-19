@@ -3,7 +3,7 @@
  * numbers the message needs, the hours as the face writes them. The words live in i18n under
  * `teach.mistakes.<kind>`. Plain TypeScript, no Vue.
  */
-import { formatClockTime, writtenHour, type ClockTime } from './clockTime'
+import { formatClockTime, writtenHour, writtenMinute, type ClockTime } from './clockTime'
 import type { Hours } from './settings'
 
 export type Mistake =
@@ -16,10 +16,10 @@ export type Mistake =
   | { kind: 'minuteZero'; params: { time: string } }
   /** The same in 13–24, where the face has no 12: the Minute Hand is at the top. */
   | { kind: 'minuteTop'; params: { time: string } }
-  /** The Minute Hand is on a number: count in fives. */
-  | { kind: 'minuteOn'; params: { number: number; minute: number } }
-  /** The Minute Hand is past a number: count the small marks from it. */
-  | { kind: 'minuteBetween'; params: { number: number; minute: number } }
+  /** The Minute Hand is on a number: `circle` is what the Minute Circle there says. */
+  | { kind: 'minuteOn'; params: { circle: string; minute: number } }
+  /** The Minute Hand is past a number: count the small marks from its Minute Circle. */
+  | { kind: 'minuteBetween'; params: { circle: string; minute: number } }
   /** The Minute Hand read as hours and the Hour Hand as minutes. */
   | { kind: 'swapped'; params: Record<string, never> }
   /** Hour and minutes both wrong in some other way. */
@@ -52,12 +52,12 @@ export function describeMistake(answer: ClockTime, given: ClockTime, hours: Hour
       const kind = hours === 24 ? 'minuteTop' : 'minuteZero'
       return { kind, params: { time: formatClockTime(answer, hours) } }
     }
-    const number = Math.floor(minute / 5) || 12
-    return { kind: minute % 5 ? 'minuteBetween' : 'minuteOn', params: { number, minute } }
+    const circle = writtenMinute(minute - (minute % 5))
+    return { kind: minute % 5 ? 'minuteBetween' : 'minuteOn', params: { circle, minute } }
   }
   if (isSwapped(answer, given)) return { kind: 'swapped', params: {} }
   if (given.minute !== minute) {
-    return { kind: 'both', params: { hour, minute: String(minute).padStart(2, '0') } }
+    return { kind: 'both', params: { hour, minute: writtenMinute(minute) } }
   }
   if (minute === 0) return { kind: 'hourOn', params: { hour } }
   if (given.hour === nextHour(answer.hour)) return { kind: 'hourAhead', params: { hour, next } }

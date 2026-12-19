@@ -33,6 +33,7 @@ test('a Drag Arrows 13–24 Teach Round: 00 at the top, 24 above the rim, the Hi
   const popup = wrongPopup(page)
   await expect(popup.locator('.big-time')).toHaveText(first)
   await expect(popup.locator('[data-circle24]')).toHaveText('24')
+  await expect(popup.locator('[data-minute-circle]')).toHaveCount(11)
   await expect(popup.locator('.c-num.lit')).toHaveText(first.slice(0, 2))
   await closeWrongPopup(page, 'setCorrect')
   await expect(page.locator(handsAt(first))).toBeVisible()
@@ -54,6 +55,7 @@ test('a Drag Arrows 13–24 Teach Round: 00 at the top, 24 above the rim, the Hi
     `${t('levels.15.name')} · ${t('hours.24.name')}`,
   )
   await expect(page.locator('svg.clock [data-circle24]')).toHaveCount(11)
+  await expect(page.locator('[data-minute-circle]')).toHaveCount(0)
   await expect(
     page
       .getByRole('region', { name: t('summary.wrong') })

@@ -103,10 +103,9 @@ export default {
         'La manecilla pequeña está entre los números {hour} y {next}: la hora es {hour}.',
       minuteZero: 'La manecilla grande señala el número 12: la hora exacta es {time}.',
       minuteTop: 'La manecilla grande señala hacia arriba: la hora exacta es {time}.',
-      minuteOn:
-        'La manecilla grande señala el número {number}. Cuenta de 5 en 5: es el minuto {minute}.',
+      minuteOn: 'La manecilla grande señala el {circle}: es el minuto {minute}.',
       minuteBetween:
-        'La manecilla grande acaba de pasar el número {number}. Cuenta las marcas pequeñas: es el minuto {minute}.',
+        'La manecilla grande acaba de pasar el {circle}. Cuenta las marcas pequeñas desde ahí: es el minuto {minute}.',
       swapped: 'No confundas las manecillas: la pequeña marca las horas y la grande los minutos.',
       both: 'La manecilla pequeña marca las horas ({hour}) y la manecilla grande los minutos ({minute}).',
     },

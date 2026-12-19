@@ -50,6 +50,7 @@ test('a Set Time 13–24 Teach Round: 24 typed once and fixed, the Hint, the Sum
   const popup = wrongPopup(page)
   await expect(popup.locator('.big-time')).toHaveText(first)
   await expect(popup.locator('[data-circle24]')).toHaveText('24')
+  await expect(popup.locator('[data-minute-circle]')).toHaveCount(11)
   await closeWrongPopup(page, 'setCorrect')
   await expect(hours).toHaveText(first.slice(0, 2))
   await expect(minutes).toHaveText(first.slice(3))
@@ -69,6 +70,7 @@ test('a Set Time 13–24 Teach Round: 24 typed once and fixed, the Hint, the Sum
     `${t('levels.15.name')} · ${t('hours.24.name')}`,
   )
   await expect(page.locator('svg.clock [data-circle24]')).toHaveCount(11)
+  await expect(page.locator('[data-minute-circle]')).toHaveCount(0)
   await expect(
     page
       .getByRole('region', { name: t('summary.wrong') })

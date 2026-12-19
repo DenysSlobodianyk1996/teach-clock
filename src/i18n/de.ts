@@ -100,10 +100,9 @@ export default {
         'Der kleine Zeiger steht zwischen {hour} und {next} – die Stunde ist also {hour}.',
       minuteZero: 'Der große Zeiger zeigt auf die Zahl 12 – es ist also genau {time}.',
       minuteTop: 'Der große Zeiger zeigt nach oben – es ist also genau {time}.',
-      minuteOn:
-        'Der große Zeiger zeigt auf die Zahl {number}. Zähle in Fünferschritten: Das ergibt Minute {minute}.',
+      minuteOn: 'Der große Zeiger zeigt auf die {circle} – das ist Minute {minute}.',
       minuteBetween:
-        'Der große Zeiger steht kurz hinter der Zahl {number}. Zähle die kleinen Striche: Das ergibt Minute {minute}.',
+        'Der große Zeiger steht kurz hinter der {circle}. Zähle von dort die kleinen Striche: Das ergibt Minute {minute}.',
       swapped: 'Verwechsle die Zeiger nicht: Der kleine zeigt die Stunden, der große die Minuten.',
       both: 'Der kleine Zeiger zeigt die Stunden ({hour}), der große Zeiger die Minuten ({minute}).',
     },

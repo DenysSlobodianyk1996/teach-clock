@@ -106,10 +106,9 @@ export default {
         'La petite aiguille est entre les nombres {hour} et {next}\u00a0: l’heure est donc {hour}.',
       minuteZero: 'La grande aiguille montre le nombre 12\u00a0: l’heure exacte est donc {time}.',
       minuteTop: 'La grande aiguille est tout en haut\u00a0: l’heure exacte est donc {time}.',
-      minuteOn:
-        'La grande aiguille montre le nombre {number}. Compte de 5 en 5\u00a0: c’est la minute {minute}.',
+      minuteOn: 'La grande aiguille montre {circle}\u00a0: c’est la minute {minute}.',
       minuteBetween:
-        'La grande aiguille a juste dépassé le nombre {number}. Compte les petits traits\u00a0: c’est la minute {minute}.',
+        'La grande aiguille a juste dépassé {circle}. Compte les petits traits à partir de là\u00a0: c’est la minute {minute}.',
       swapped:
         'Ne confonds pas les aiguilles\u00a0: la petite montre les heures, la grande les minutes.',
       both: 'La petite aiguille montre les heures ({hour}), la grande aiguille les minutes ({minute}).',

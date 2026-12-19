@@ -30,6 +30,11 @@ export function clockTime(hour: number, minute: number): ClockTime {
   return { hour, minute }
 }
 
+/** A minute in two digits, as the digits and the Minute Circles write it: 05. */
+export function writtenMinute(minute: number): string {
+  return String(minute).padStart(2, '0')
+}
+
 /**
  * The hour 1–12 as the face and the digits write it. In 13–24 each is 12 later, and the one at the
  * top is 00, never 24.
@@ -47,7 +52,7 @@ export function readHour(written: number, hours: Hours): number | null {
 
 /** The Clock Time as Hours writes it: 4:05 in 1–12; 16:05 or 00:15 in 13–24. */
 export function formatClockTime({ hour, minute }: ClockTime, hours: Hours): string {
-  return `${writtenHour(hour, hours)}:${String(minute).padStart(2, '0')}`
+  return `${writtenHour(hour, hours)}:${writtenMinute(minute)}`
 }
 
 export function sameClockTime(a: ClockTime, b: ClockTime): boolean {
