@@ -341,6 +341,14 @@ describe('ClockFace with draggable hands', () => {
       ).toBeTruthy()
   })
 
+  it('draws the Hour Hand over the longer Minute Hand, so both show when they overlap', () => {
+    for (const draggable of [false, true]) {
+      const wrapper = mountComponent(ClockFace, { time: clockTime(9, 49), hours: 24, draggable })
+      const order = wrapper.findAll('[data-hand]').map((hand) => hand.attributes('data-hand'))
+      expect(order).toEqual(['minute', 'hour'])
+    }
+  })
+
   it('draws both grips the same size', () => {
     const wrapper = draggable()
     const size = (hand: string) => wrapper.get(`[data-grip="${hand}"] .c-grip`).attributes('r')

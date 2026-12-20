@@ -328,18 +328,10 @@ h1 {
      the rest of the Round takes (measured at every phone size: it does not change), as wide as
      the screen at most and never under 150 px. */
   .setTime .clock {
-    width: clamp(
-      150px,
-      100vh - var(--inset-top) - var(--inset-bottom) - 482px,
-      100%
-    );
+    width: clamp(150px, 100vh - var(--inset-top) - var(--inset-bottom) - 482px, 100%);
   }
   .dragArrows .clock {
-    width: clamp(
-      150px,
-      100vh - var(--inset-top) - var(--inset-bottom) - 358px,
-      100%
-    );
+    width: clamp(150px, 100vh - var(--inset-top) - var(--inset-bottom) - 358px, 100%);
   }
   @supports (width: 1cqw) {
     .play .clock {

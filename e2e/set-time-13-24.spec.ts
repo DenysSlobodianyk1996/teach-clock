@@ -34,6 +34,14 @@ test('a Set Time 13–24 Teach Round: 24 typed once and fixed, the Hint, the Sum
   await expect(clock.locator('[data-circle24]')).toHaveText('24')
   await expect(page.getByText(t('round.rangeLate', { from: 13, to: 23 }))).toBeVisible()
 
+  // Focused from the keyboard, a box shows its own border and no second ring around it.
+  await page.keyboard.press('Tab')
+  for (let i = 0; i < 12 && !(await hours.evaluate((b) => b === document.activeElement)); i++)
+    await page.keyboard.press('Tab')
+  await expect(hours).toBeFocused()
+  await expect(hours).toHaveCSS('outline-style', 'none')
+  await expect(hours).toHaveClass(/focus/)
+
   // 24 is no hour here: an error to fix, not a wrong Answer.
   const first = await shownTime(page)
   expect(first).toMatch(asked)

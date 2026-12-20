@@ -245,6 +245,10 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 .timebox.focus {
   border-color: var(--accent);
 }
+/* A focused box is always the selected one, so its border says it all: no second ring around it. */
+.timebox:focus-visible {
+  outline: none;
+}
 /* Digits the next key replaces look selected, like selected text: the accent with its ink, on the
    face's cream in both themes. */
 .timebox.replace .digits {

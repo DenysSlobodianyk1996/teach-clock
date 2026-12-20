@@ -125,7 +125,7 @@ The Game where the clock shows a Clock Time (in the picked Hours) and the Player
 _Avoid_: Read the Clock, TimeArrow
 
 **Range**:
-The numbers a Set Time box accepts, shown under it: "1–12" for the hours ("13–23, 00" in Hours 13–24), "0–59" for the minutes. Shown in every Mode; it is not a Hint.
+The numbers a Set Time box accepts, shown under it: "1–12" for the hours ("13–23 or 00" in Hours 13–24), "0–59" for the minutes. Shown in every Mode; it is not a Hint.
 _Avoid_: Hint, tooltip
 
 ### Where it runs

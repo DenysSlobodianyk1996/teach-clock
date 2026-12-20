@@ -81,7 +81,7 @@ export default {
     /** A box's range, shown under it. */
     range: '{from}–{to}',
     /** The hour box's in 13–24: 00 is the hour after midnight. */
-    rangeLate: '{from}–{to}, 00',
+    rangeLate: '{from}–{to} o 00',
     clear: 'Borrar',
     submit: 'Comprobar',
     errors: {

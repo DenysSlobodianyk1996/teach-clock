@@ -168,6 +168,7 @@ Rules shared by Drag Arrows and Set Time:
   hand was set first.
 - In Teach the lit tick and number follow the hands while they are dragged and stay lit after
   letting go.
+- The short Hour Hand is drawn over the long Minute Hand, so both show when they overlap, as at 21:49.
 - Hands start at the top for every Task: 12:00, or 00:00 in 13–24. That time is never a target
   here, so an untouched submit is wrong (Set Time may show it). In 13–24, the Hour Hand left at the top with the Minute Hand at :15 is
   00:15: right if that is the Task, wrong otherwise.
@@ -186,7 +187,7 @@ Rules shared by Drag Arrows and Set Time:
   correct answer") replaces what it holds; later digits add to it. Selecting alone loses nothing,
   and until the first digit the box's digits look highlighted, like selected text. So a box is
   retyped without Clear (batch 29, #88).
-- Under each box its range, in every Mode and Level: "1–12" under the hours ("13–23, 00" in
+- Under each box its range, in every Mode and Level: "1–12" under the hours ("13–23 or 00" in
   13–24), "0–59" under the minutes. It only tells the Player which numbers fit; any two-digit
   value can still be typed (`13` or `00` in 1–12, `24` in 13–24) and is reported only on Submit. The number pad sits close under the ranges.
 - On-screen number pad (0–9, clear). Clear empties the whole selected box. A physical keyboard

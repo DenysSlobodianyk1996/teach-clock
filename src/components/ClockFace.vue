@@ -84,6 +84,8 @@ const HANDS = {
 /** Near the pin the pointer's direction swings wildly, so moves this close (in clock units) are ignored. */
 const DEAD_ZONE = 20
 const HAND_ORDER = ['hour', 'minute'] as const
+/** The short Hour Hand is drawn last, over the Minute Hand, so both show when they overlap (21:49). */
+const DRAW_ORDER = ['minute', 'hour'] as const
 
 // The angles the hands are drawn at. When animating they are not wrapped into 0–360: the clock
 // winds the shorter way, both hands together like a real clock (from :55 to :05 the Minute Hand
@@ -222,8 +224,7 @@ function release(event: PointerEvent) {
         {{ text }}
       </text>
     </template>
-    <!-- The Minute Hand comes second, so it is on top where the hands cross. -->
-    <g v-for="hand in HAND_ORDER" :key="hand" :data-hand="hand" :style="turn(hand)">
+    <g v-for="hand in DRAW_ORDER" :key="hand" :data-hand="hand" :style="turn(hand)">
       <line :class="HANDS[hand].line" :y1="HANDS[hand].tail" :y2="HANDS[hand].tip" />
     </g>
     <!-- Grips go over both hands, so the Hour Hand's grip stays reachable when the hands overlap. -->

@@ -287,7 +287,7 @@ describe('SetTimeAnswer', () => {
 })
 
 describe('SetTimeAnswer in 13–24', () => {
-  it('shows the range 13–23, 00 under the hours, and the minutes as ever', () => {
+  it('shows the range 13–23 or 00 under the hours, and the minutes as ever', () => {
     open({ hours: 24 })
     const range = (name: string) =>
       wrapper.get(`[id="${box(name).attributes('aria-describedby')}"]`).text()
