@@ -168,6 +168,10 @@ Rules shared by Drag Arrows and Set Time:
   hand was set first.
 - In Teach the lit tick and number follow the hands while they are dragged and stay lit after
   letting go.
+- The **Hand Legend** by the clock says "Short — hours, Long — minutes". In Teach each row also shows a
+  number as the clock draws it, an hour from the face and a Minute Circle (4 or 16, and 20). Drag
+  Arrows has it in both Modes, in Test with the hands only. Set Time has it in Teach, on tablets and
+  desktops only: on a phone it would take the clock's height.
 - The short Hour Hand is drawn over the long Minute Hand, so both show when they overlap, as at 21:49.
 - Hands start at the top for every Task: 12:00, or 00:00 in 13–24. That time is never a target
   here, so an untouched submit is wrong (Set Time may show it). In 13–24, the Hour Hand left at the top with the Minute Hand at :15 is

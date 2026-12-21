@@ -95,6 +95,10 @@ _Avoid_: 24 badge, Hour Badge, Minute Circle
 One of the small circles outside the rim of the Drag Arrows and Set Time clock, one by each number, with its minutes: 05–55, and 00 at the top in Hours 1–12 (in 13–24 the 24 Circle has that place). Shown in Teach only, in the Round and in the Hint's clock, never in the Summary.
 _Avoid_: Minute badge, Hour Badge, minute number
 
+**Hand Legend**:
+The two rows by the clock that say the short hand shows the hours and the long one the minutes. In Teach each row also has a number as the clock draws it: an hour from the face (4, or 16 in Hours 13–24) and a Minute Circle (20), both from the same place. Drag Arrows always has it, in Test with the hands only; Set Time has it in Teach only, and only where the screen has room, never on a phone.
+_Avoid_: key, description, Hint
+
 ### Games
 
 **Drag Hours**:

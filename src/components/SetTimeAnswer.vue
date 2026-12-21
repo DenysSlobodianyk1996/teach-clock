@@ -287,7 +287,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   width: 100%;
 }
 /* A short desktop window: smaller boxes and gaps, so Submit stays on the screen. */
-@media (min-width: 769px) and (min-height: 501px) and (max-height: 760px) and (orientation: landscape) {
+@media (min-width: 769px) and (min-height: 501px) and (max-height: 830px) and (orientation: landscape) {
   .answer {
     gap: 8px;
   }
