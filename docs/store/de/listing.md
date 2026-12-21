@@ -16,7 +16,7 @@ Uhr lernen — für Kinder
 Ein ruhiges Spiel: Kinder lernen, die Uhr zu lesen und zu stellen. Ohne Werbung.
 ```
 
-## Full description (2565 / 4000)
+## Full description (2667 / 4000)
 
 ```text
 „Uhr lernen“ ist ein ruhiges Spiel, mit dem Kinder eine ganz normale Zeigeruhr verstehen: wo die Zahlen stehen, wie man die Minuten zählt, wie man die Zeiger auf eine Uhrzeit stellt und wie man abliest, wie spät es ist.
@@ -30,7 +30,7 @@ VIER SPIELE
 • Zeiger stellen. Das Spiel nennt eine Uhrzeit, und dein Kind zieht den kleinen und den großen Zeiger dorthin. Der kleine Zeiger wandert dabei langsam mit, genau wie bei einer echten Uhr.
 • Uhrzeit lesen. Die Uhr zeigt eine Zeit, und dein Kind gibt sie als Ziffern ein.
 
-Bei „Stunden ziehen“ und „Minuten ziehen“ lässt sich eine Zahl ziehen oder antippen und dann auf ihren Platz tippen: ideal für kleine Finger. Bei „Zeiger stellen“ und „Uhrzeit lesen“ wählst du den Minutenschritt: 15, 5 oder 1 Minute, von leicht bis schwerer.
+Bei „Stunden ziehen“ und „Minuten ziehen“ lässt sich eine Zahl ziehen oder antippen und dann auf ihren Platz tippen: ideal für kleine Finger. Bei „Zeiger stellen“ und „Uhrzeit lesen“ wählst du den Minutenschritt: 15, 5 oder 1 Minute, von leicht bis schwerer. In beiden Spielen gibt es auch die Stunden 13 bis 24, so übt dein Kind Uhrzeiten wie 15:40 und 00:15.
 
 ZWEI MODI
 

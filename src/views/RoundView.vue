@@ -10,6 +10,7 @@ import ModeIcon from '@/components/ModeIcon.vue'
 import ProgressDots from '@/components/ProgressDots.vue'
 import SetTimeAnswer from '@/components/SetTimeAnswer.vue'
 import WrongAnswerPopup from '@/components/WrongAnswerPopup.vue'
+import HandLegend from '@/components/HandLegend.vue'
 import HintClock from '@/components/HintClock.vue'
 import { clockTime, type ClockTime } from '@/game/clockTime'
 import { dragHourHand, dragMinuteHand } from '@/game/handDrag'
@@ -43,7 +44,7 @@ const busy = computed(
   () => play.askingToLeave || wrongAnswer.value !== null || rightTask.value !== null,
 )
 
-/** Drag Arrows: the Clock Time both hands show. Every Task starts at 12:00. */
+/** Drag Arrows: the Clock Time both hands show. Every Task starts at 12:00 (00:00 in 13–24). */
 const START = clockTime(12, 0)
 const hands = ref<ClockTime>(START)
 /** Teach: "Set correct answer" is turning the hands; a drag stops the animation. */
@@ -71,7 +72,10 @@ function submit(time: ClockTime) {
   const index = round.value!.current
   const outcome = play.submitAnswer(time)
   if (!outcome.movedOn) {
-    wrongAnswer.value = { answer: played.answer, mistake: describeMistake(played.answer, time) }
+    wrongAnswer.value = {
+      answer: played.answer,
+      mistake: describeMistake(played.answer, time, round.value!.hours),
+    }
   } else if (outcome.right && round.value!.mode === 'teach') {
     rightTask.value = index
     pause = setTimeout(() => {
@@ -119,9 +123,12 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
           <ClockFace
             v-if="round.game === 'setTime'"
             class="clock"
+            :class="{ 'with-legend': round.mode === 'teach' }"
             :time="task.answer"
+            :hours="round.hours"
             :rim="rim"
             :pointed="round.mode === 'teach'"
+            :minute-circles="round.mode === 'teach' ? 'shown' : 'room'"
           />
           <!-- A fresh clock per Task, so a drag still held from the last Task does not carry over. -->
           <ClockFace
@@ -129,9 +136,11 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
             :key="shownIndex"
             class="clock"
             :time="hands"
+            :hours="round.hours"
             :rim="rim"
             draggable
             :pointed="round.mode === 'teach'"
+            :minute-circles="round.mode === 'teach' ? 'shown' : 'room'"
             :animate="helping"
             @drag="dragHand"
           />
@@ -156,14 +165,28 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
       </div>
       <div class="answer-side">
         <h1>{{ t(round.game === 'setTime' ? 'round.question' : 'round.setHands') }}</h1>
+        <HandLegend
+          v-if="round.game === 'setTime' && round.mode === 'teach'"
+          class="set-time-legend"
+          :hours="round.hours"
+          numbers
+        />
         <SetTimeAnswer
           v-if="round.game === 'setTime'"
           ref="answerPanel"
           :key="shownIndex"
+          :hours="round.hours"
           :disabled="busy"
           @submit="submit"
         />
-        <DragArrowsAnswer v-else :target="task.answer" :disabled="busy" @submit="submit(hands)" />
+        <DragArrowsAnswer
+          v-else
+          :target="task.answer"
+          :hours="round.hours"
+          :teach="round.mode === 'teach'"
+          :disabled="busy"
+          @submit="submit(hands)"
+        />
       </div>
       <WrongAnswerPopup
         v-if="wrongAnswer"
@@ -171,7 +194,7 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
         @dismiss="wrongAnswer = null"
         @set-correct="setCorrectAnswer"
       >
-        <HintClock :time="wrongAnswer.answer" />
+        <HintClock :time="wrongAnswer.answer" :hours="round.hours" />
       </WrongAnswerPopup>
     </section>
   </div>
@@ -219,7 +242,8 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
 }
 .toast-status {
   position: absolute;
-  bottom: 4%;
+  /* Over the whole bottom Minute Circle, so none of it shows under the toast. */
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -248,10 +272,14 @@ useEventListener(window, 'beforeunload', (event: BeforeUnloadEvent) => {
 .clock {
   width: min(100%, 41vw);
   width: min(100%, 41cqi);
-  /* A wide, low window: the clock also fits the height under the dots. */
-  width: min(100%, 41cqi, max(200px, 100cqh - 140px));
   height: auto;
   aspect-ratio: 1;
+}
+/* A wide, low window: the clock also fits the height under the dots. */
+@supports (width: 1cqh) {
+  .clock {
+    width: min(100%, 41cqi, max(200px, 100cqh - 140px));
+  }
 }
 .answer-side {
   display: flex;
@@ -264,9 +292,19 @@ h1 {
   font-size: 32px;
   font-weight: 900;
 }
+/* Set Time in Teach: the legend only where the clock and the number pad leave it room. */
+.answer-side .set-time-legend {
+  display: none;
+}
+@media (min-width: 600px) and (min-height: 761px),
+  (min-width: 769px) and (min-height: 605px) and (orientation: landscape) {
+  .answer-side .set-time-legend {
+    display: flex;
+  }
+}
 
 /* A short desktop window: less room around the answer, so a Round fits with nothing to scroll. */
-@media (min-width: 769px) and (min-height: 501px) and (max-height: 760px) and (orientation: landscape) {
+@media (min-width: 769px) and (min-height: 501px) and (max-height: 830px) and (orientation: landscape) {
   .round {
     padding-top: 6px;
     padding-bottom: 12px;
@@ -276,6 +314,15 @@ h1 {
   }
   h1 {
     font-size: 26px;
+  }
+  .answer-side .set-time-legend {
+    gap: 4px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .answer-side .set-time-legend.numbers :deep(svg) {
+    width: 94px;
+    height: 20px;
   }
 }
 
@@ -310,6 +357,12 @@ h1 {
      the screen at most and never under 150 px. */
   .setTime .clock {
     width: clamp(150px, 100vh - var(--inset-top) - var(--inset-bottom) - 482px, 100%);
+  }
+  /* An upright tablet in Teach also has the legend. */
+  @media (min-width: 600px) and (min-height: 761px) {
+    .setTime .clock.with-legend {
+      width: clamp(150px, 100vh - var(--inset-top) - var(--inset-bottom) - 552px, 100%);
+    }
   }
   .dragArrows .clock {
     width: clamp(150px, 100vh - var(--inset-top) - var(--inset-bottom) - 358px, 100%);

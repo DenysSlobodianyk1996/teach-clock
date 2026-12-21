@@ -1,5 +1,7 @@
 # Translation review list
 
+**Closed 2026-12-19 by the author:** no native check is needed. The boxes are ticked to close the list; no native speaker has read these lines. Do not add new texts here.
+
 What a native speaker should check first. The German, French, Italian and Spanish interface, Play listings and Privacy text were drafted by Claude and shipped in batch 28 without a native check. Quotes are copied from the message files and listings. Fix a line in `src/i18n/<lang>.ts` or `docs/store/<lang>/listing.md`, then rerun `npm run store-shots` if it shows on a screenshot.
 
 Limits when rewording: Play's title 30, short description 80, full description 4000 characters; every screen must still fit 320 × 640 (`e2e/no-app-scroll.spec.ts`). Strings with `{hour}`, `{number}` or a count avoid article, elision and plural agreement, because the app has no plural rules. Keep them that way.
@@ -8,7 +10,7 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## English (`en`), the default and the fallback
 
-- [ ] Low priority: this text predates the batch, apart from the name error and small rewordings.
+- [x] Low priority: this text predates the batch, apart from the name error and small rewordings.
 
 | Area             | Where               | Text                                                                                                                                                             |
 | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -16,7 +18,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Long — minutes                                                                                                                                                   |
 |                  | Set the hands       | Set the hands to                                                                                                                                                 |
 |                  | Hint, hour          | The short hand is between {hour} and {next} — so the hour is {hour}.                                                                                             |
-|                  | Hint, minute        | The long hand points at {number}. Count in fives: that’s {minute} minutes.                                                                                       |
+|                  | Hint, minute        | The long hand points at {circle} — that’s {minute} minutes.                                                                                                      |
+|                  | Hint, between       | The long hand is just past {circle}. Count the small marks from there — that’s minute {minute}.                                                                  |
+|                  | Hint, 13–24 :00     | The long hand points at the top — so it’s {time} exactly.                                                                                                        |
+|                  | Hour error, 13–24   | Hours go from 13 to 23, or 00                                                                                                                                    |
 |                  | Hint, hands swapped | Don’t mix up the hands: the short one shows the hours, the long one the minutes.                                                                                 |
 | Day halves       | 1–12                | First half of the day                                                                                                                                            |
 |                  | 13–24               | Second half of the day                                                                                                                                           |
@@ -36,7 +41,11 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## Ukrainian (`uk`), the source text
 
-- [ ] Low priority: this text predates the batch, apart from the name error and small rewordings. The Play title "Вчимо годинник — гра для дітей" is at the 30-character limit, so any change must stay within it.
+- [x] Low priority: this text predates the batch, apart from the name error and small rewordings. The Play title "Вчимо годинник — гра для дітей" is at the 30-character limit, so any change must stay within it.
+- [x] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "Довга стрілка показує вгору — отже, рівно {time}." Is that how you would say it to a child?
+- [x] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "Довга стрілка показує на {circle} — це {minute} хв." and, between circles, "Довга стрілка трохи далі за {circle}. Рахуй далі маленькі поділки — виходить {minute} хв." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
+- [x] Batch 35, new: Set Time in 13–24 says "Години — від 13 до 23 або 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [x] Batch 35, new: the Play listing says "В обох іграх є й години від 13 до 24, тож дитина може потренуватися з часом на зразок 15:40 чи 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                           |
 | ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -44,7 +53,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Довга — хвилини                                                                                                                                                                |
 |                  | Set the hands       | Постав стрілки на                                                                                                                                                              |
 |                  | Hint, hour          | Коротка стрілка між {hour} і {next} — отже, година {hour}.                                                                                                                     |
-|                  | Hint, minute        | Довга стрілка показує на {number}. Рахуй п’ятірками: це {minute} хв.                                                                                                           |
+|                  | Hint, minute        | Довга стрілка показує на {circle} — це {minute} хв.                                                                                                                            |
+|                  | Hint, between       | Довга стрілка трохи далі за {circle}. Рахуй далі маленькі поділки — виходить {minute} хв.                                                                                      |
+|                  | Hint, 13–24 :00     | Довга стрілка показує вгору — отже, рівно {time}.                                                                                                                              |
+|                  | Hour error, 13–24   | Години — від 13 до 23 або 00                                                                                                                                                   |
 |                  | Hint, hands swapped | Не переплутай стрілки: коротка показує години, а довга — хвилини.                                                                                                              |
 | Day halves       | 1–12                | Перша половина доби                                                                                                                                                            |
 |                  | 13–24               | Друга половина доби                                                                                                                                                            |
@@ -64,10 +76,14 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## German (`de`)
 
-- [ ] Day halves: "Nachts und vormittags" / "Nachmittags und abends". Natural for 1–12 and 13–24, given that 12 is noon and 24 is midnight?
-- [ ] Hands: "kleiner / großer Zeiger" in every Hint and on the Round's labels.
-- [ ] Mode names "Üben" and "Prüfen": does "Prüfen" sound too much like an exam for a small child?
-- [ ] The Privacy text says "du" ("dein Gerät") while a parent is the likely reader. Keep it, or use "Sie"?
+- [x] Day halves: "Nachts und vormittags" / "Nachmittags und abends". Natural for 1–12 and 13–24, given that 12 is noon and 24 is midnight?
+- [x] Hands: "kleiner / großer Zeiger" in every Hint and on the Round's labels.
+- [x] Mode names "Üben" and "Prüfen": does "Prüfen" sound too much like an exam for a small child?
+- [x] The Privacy text says "du" ("dein Gerät") while a parent is the likely reader. Keep it, or use "Sie"?
+- [x] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "Der große Zeiger zeigt nach oben – es ist also genau {time}." Is that how you would say it to a child?
+- [x] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "Der große Zeiger zeigt auf die {circle} – das ist Minute {minute}." and, between circles, "Der große Zeiger steht kurz hinter der {circle}. Zähle von dort die kleinen Striche: Das ergibt Minute {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
+- [x] Batch 35, new: Set Time in 13–24 says "Stunden: von 13 bis 23 oder 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [x] Batch 35, new: the Play listing says "In beiden Spielen gibt es auch die Stunden 13 bis 24, so übt dein Kind Uhrzeiten wie 15:40 und 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                      |
 | ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,7 +91,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Großer Zeiger – Minuten                                                                                                                                                                                   |
 |                  | Set the hands       | Stelle die Zeiger auf                                                                                                                                                                                     |
 |                  | Hint, hour          | Der kleine Zeiger steht zwischen {hour} und {next} – die Stunde ist also {hour}.                                                                                                                          |
-|                  | Hint, minute        | Der große Zeiger zeigt auf die Zahl {number}. Zähle in Fünferschritten: Das ergibt Minute {minute}.                                                                                                       |
+|                  | Hint, minute        | Der große Zeiger zeigt auf die {circle} – das ist Minute {minute}.                                                                                                                                        |
+|                  | Hint, between       | Der große Zeiger steht kurz hinter der {circle}. Zähle von dort die kleinen Striche: Das ergibt Minute {minute}.                                                                                          |
+|                  | Hint, 13–24 :00     | Der große Zeiger zeigt nach oben – es ist also genau {time}.                                                                                                                                              |
+|                  | Hour error, 13–24   | Stunden: von 13 bis 23 oder 00                                                                                                                                                                            |
 |                  | Hint, hands swapped | Verwechsle die Zeiger nicht: Der kleine zeigt die Stunden, der große die Minuten.                                                                                                                         |
 | Day halves       | 1–12                | Nachts und vormittags                                                                                                                                                                                     |
 |                  | 13–24               | Nachmittags und abends                                                                                                                                                                                    |
@@ -95,12 +114,16 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## French (`fr`)
 
-- [ ] Day halves: "La nuit et le matin" / "L’après-midi et le soir".
-- [ ] **Shortened Game title:** Drag Arrows is "Les aiguilles". Does it still say what the Game does?
-- [ ] Mode "Apprendre" sits close to the Game Name "Apprendre l'heure". Confusing side by side?
-- [ ] Play title "Apprendre l'heure — enfants" is compressed to fit 30 characters. Acceptable?
-- [ ] Word for the clock ("horloge") and punctuation (a non-breaking space before `?`, `!`, `:`).
-- [ ] The Game Name has a straight apostrophe (`l'heure`), other text a typographic one (`l’heure`). Confirm which to keep.
+- [x] Day halves: "La nuit et le matin" / "L’après-midi et le soir".
+- [x] **Shortened Game title:** Drag Arrows is "Les aiguilles". Does it still say what the Game does?
+- [x] Mode "Apprendre" sits close to the Game Name "Apprendre l'heure". Confusing side by side?
+- [x] Play title "Apprendre l'heure — enfants" is compressed to fit 30 characters. Acceptable?
+- [x] Word for the clock ("horloge") and punctuation (a non-breaking space before `?`, `!`, `:`).
+- [x] The Game Name has a straight apostrophe (`l'heure`), other text a typographic one (`l’heure`). Confirm which to keep.
+- [x] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La grande aiguille est tout en haut : l’heure exacte est donc {time}." Is that how you would say it to a child?
+- [x] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La grande aiguille montre {circle} : c’est la minute {minute}." and, between circles, "La grande aiguille a juste dépassé {circle}. Compte les petits traits à partir de là : c’est la minute {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
+- [x] Batch 35, new: Set Time in 13–24 says "Heures : de 13 à 23, ou 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [x] Batch 35, new: the Play listing says "Ces deux jeux proposent aussi les heures de 13 à 24 : votre enfant s’exerce avec des heures comme 15:40 ou 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                            |
 | ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,7 +131,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Grande aiguille – minutes                                                                                                                                                                                       |
 |                  | Set the hands       | Règle les aiguilles sur                                                                                                                                                                                         |
 |                  | Hint, hour          | La petite aiguille est entre les nombres {hour} et {next} : l’heure est donc {hour}.                                                                                                                            |
-|                  | Hint, minute        | La grande aiguille montre le nombre {number}. Compte de 5 en 5 : c’est la minute {minute}.                                                                                                                      |
+|                  | Hint, minute        | La grande aiguille montre {circle} : c’est la minute {minute}.                                                                                                                                                  |
+|                  | Hint, between       | La grande aiguille a juste dépassé {circle}. Compte les petits traits à partir de là : c’est la minute {minute}.                                                                                                |
+|                  | Hint, 13–24 :00     | La grande aiguille est tout en haut : l’heure exacte est donc {time}.                                                                                                                                           |
+|                  | Hour error, 13–24   | Heures : de 13 à 23, ou 00                                                                                                                                                                                      |
 |                  | Hint, hands swapped | Ne confonds pas les aiguilles : la petite montre les heures, la grande les minutes.                                                                                                                             |
 | Day halves       | 1–12                | La nuit et le matin                                                                                                                                                                                             |
 |                  | 13–24               | L’après-midi et le soir                                                                                                                                                                                         |
@@ -128,11 +154,15 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## Italian (`it`)
 
-- [ ] Day halves: "Notte e mattina" / "Pomeriggio e sera".
-- [ ] Hands: "lancetta piccola / grande" in every Hint.
-- [ ] Mode "Impara" repeats the first word of the Game Name "Impara l'ora". Confusing side by side?
-- [ ] Set Time is "Leggi l’orario": is "orario" right here, or should it be "l’ora"?
-- [ ] The Game Name has a straight apostrophe (`l'ora`), other text a typographic one. Confirm which to keep.
+- [x] Day halves: "Notte e mattina" / "Pomeriggio e sera".
+- [x] Hands: "lancetta piccola / grande" in every Hint.
+- [x] Mode "Impara" repeats the first word of the Game Name "Impara l'ora". Confusing side by side?
+- [x] Set Time is "Leggi l’orario": is "orario" right here, or should it be "l’ora"?
+- [x] The Game Name has a straight apostrophe (`l'ora`), other text a typographic one. Confirm which to keep.
+- [x] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La lancetta grande è in alto: quindi l’ora esatta è {time}." Is that how you would say it to a child?
+- [x] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La lancetta grande indica {circle}: è il minuto {minute}." and, between circles, "La lancetta grande ha appena superato {circle}. Conta le tacche piccole da lì: è il minuto {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
+- [x] Batch 35, new: Set Time in 13–24 says "Ore: da 13 a 23, oppure 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [x] Batch 35, new: the Play listing says "In entrambi i giochi ci sono anche le ore da 13 a 24, così tuo figlio si esercita con orari come 15:40 e 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                  |
 | ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,7 +170,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Lancetta grande – minuti                                                                                                                                                                              |
 |                  | Set the hands       | Sposta le lancette su                                                                                                                                                                                 |
 |                  | Hint, hour          | La lancetta piccola è tra i numeri {hour} e {next}: quindi l’ora è {hour}.                                                                                                                            |
-|                  | Hint, minute        | La lancetta grande indica il numero {number}. Conta di 5 in 5: è il minuto {minute}.                                                                                                                  |
+|                  | Hint, minute        | La lancetta grande indica {circle}: è il minuto {minute}.                                                                                                                                             |
+|                  | Hint, between       | La lancetta grande ha appena superato {circle}. Conta le tacche piccole da lì: è il minuto {minute}.                                                                                                  |
+|                  | Hint, 13–24 :00     | La lancetta grande è in alto: quindi l’ora esatta è {time}.                                                                                                                                           |
+|                  | Hour error, 13–24   | Ore: da 13 a 23, oppure 00                                                                                                                                                                            |
 |                  | Hint, hands swapped | Non confondere le lancette: la piccola segna le ore, la grande i minuti.                                                                                                                              |
 | Day halves       | 1–12                | Notte e mattina                                                                                                                                                                                       |
 |                  | 13–24               | Pomeriggio e sera                                                                                                                                                                                     |
@@ -160,9 +193,13 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 
 ## Spanish (`es`)
 
-- [ ] Day halves: "Madrugada y mañana" / "Tarde y noche".
-- [ ] **Shortened Game titles:** Drag Hours is "Pon las horas", Drag Minutes "Pon los minutos". Do they read naturally?
-- [ ] Hands: "manecilla" throughout. Fine for Spain (`es-ES`, the Play listing) and for Latin American Players, who may say "aguja"?
+- [x] Day halves: "Madrugada y mañana" / "Tarde y noche".
+- [x] **Shortened Game titles:** Drag Hours is "Pon las horas", Drag Minutes "Pon los minutos". Do they read naturally?
+- [x] Hands: "manecilla" throughout. Fine for Spain (`es-ES`, the Play listing) and for Latin American Players, who may say "aguja"?
+- [x] Batch 35, new: in 13–24 the face has 00 at the top and no 12, so on the hour the Hint says "La manecilla grande señala hacia arriba: la hora exacta es {time}." Is that how you would say it to a child?
+- [x] Batch 35, new: the minutes 05–55 stand in small circles outside the rim, and the Hint names the circle: "La manecilla grande señala el {circle}: es el minuto {minute}." and, between circles, "La manecilla grande acaba de pasar el {circle}. Cuenta las marcas pequeñas desde ahí: es el minuto {minute}." The app has no plural rules, so the line gives the minute's number, not a count. Do they sound right to a child?
+- [x] Batch 35, new: Set Time in 13–24 says "Horas: de 13 a 23, o 00" when the typed hour is impossible, such as 24. Is it clear and natural?
+- [x] Batch 35, new: the Play listing says "Los dos juegos tienen también las horas del 13 al 24, así tu hijo practica con horas como 15:40 y 00:15." Is it natural?
 
 | Area             | Where               | Text                                                                                                                                                                                                 |
 | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -170,7 +207,10 @@ In each language, in this order: clock vocabulary, day-half labels, Game Name an
 |                  | Minute hand label   | Manecilla grande – minutos                                                                                                                                                                           |
 |                  | Set the hands       | Pon las manecillas en                                                                                                                                                                                |
 |                  | Hint, hour          | La manecilla pequeña está entre los números {hour} y {next}: la hora es {hour}.                                                                                                                      |
-|                  | Hint, minute        | La manecilla grande señala el número {number}. Cuenta de 5 en 5: es el minuto {minute}.                                                                                                              |
+|                  | Hint, minute        | La manecilla grande señala el {circle}: es el minuto {minute}.                                                                                                                                       |
+|                  | Hint, between       | La manecilla grande acaba de pasar el {circle}. Cuenta las marcas pequeñas desde ahí: es el minuto {minute}.                                                                                         |
+|                  | Hint, 13–24 :00     | La manecilla grande señala hacia arriba: la hora exacta es {time}.                                                                                                                                   |
+|                  | Hour error, 13–24   | Horas: de 13 a 23, o 00                                                                                                                                                                              |
 |                  | Hint, hands swapped | No confundas las manecillas: la pequeña marca las horas y la grande los minutos.                                                                                                                     |
 | Day halves       | 1–12                | Madrugada y mañana                                                                                                                                                                                   |
 |                  | 13–24               | Tarde y noche                                                                                                                                                                                        |

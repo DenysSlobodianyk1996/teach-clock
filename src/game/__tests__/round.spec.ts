@@ -50,7 +50,7 @@ describe('Round', () => {
     expect(dragMinutes.tasks).toHaveLength(12)
   })
 
-  it('keeps Hours in Drag Hours only', () => {
+  it('keeps Hours in every Game but Drag Minutes', () => {
     const late = startRound(
       { game: 'dragHours', mode: 'teach', level: 1, hours: 24 },
       seededRandom(1),
@@ -61,8 +61,10 @@ describe('Round', () => {
       seededRandom(1),
     )
     expect(minutes.hours).toBeNull()
+    const arrows = startRound({ ...SET_TIME_TEST, game: 'dragArrows', hours: 24 }, seededRandom(1))
+    expect(arrows.hours).toBe(24)
     const setTime = startRound({ ...SET_TIME_TEST, hours: 24 }, seededRandom(1))
-    expect(setTime).not.toHaveProperty('hours')
+    expect(setTime.hours).toBe(24)
   })
 
   it('carries Hours into the Summary', () => {
@@ -72,6 +74,8 @@ describe('Round', () => {
     )
     for (const n of round.tray) round = dropNumber(round, n, n).round
     expect(summarize(submitPlacements(round).round).hours).toBe(24)
+    const arrows = startRound({ ...SET_TIME_TEST, game: 'dragArrows', hours: 24 }, seededRandom(1))
+    expect(summarize(answerAll(arrows, () => true)).hours).toBe(24)
   })
 
   it('records a right Answer and moves on', () => {

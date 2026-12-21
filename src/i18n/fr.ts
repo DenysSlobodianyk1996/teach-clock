@@ -83,10 +83,13 @@ export default {
     minutes: 'Minutes',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to} ou 00',
     clear: 'Effacer',
     submit: 'Vérifier',
     errors: {
       hour: 'Heures\u00a0: de 1 à 12',
+      hourLate: 'Heures\u00a0: de 13 à 23, ou 00',
       minute: 'Minutes\u00a0: de 00 à 59',
     },
   },
@@ -102,10 +105,10 @@ export default {
       hourBetween:
         'La petite aiguille est entre les nombres {hour} et {next}\u00a0: l’heure est donc {hour}.',
       minuteZero: 'La grande aiguille montre le nombre 12\u00a0: l’heure exacte est donc {time}.',
-      minuteOn:
-        'La grande aiguille montre le nombre {number}. Compte de 5 en 5\u00a0: c’est la minute {minute}.',
+      minuteTop: 'La grande aiguille est tout en haut\u00a0: l’heure exacte est donc {time}.',
+      minuteOn: 'La grande aiguille montre {circle}\u00a0: c’est la minute {minute}.',
       minuteBetween:
-        'La grande aiguille a juste dépassé le nombre {number}. Compte les petits traits\u00a0: c’est la minute {minute}.',
+        'La grande aiguille a juste dépassé {circle}. Compte les petits traits à partir de là\u00a0: c’est la minute {minute}.',
       swapped:
         'Ne confonds pas les aiguilles\u00a0: la petite montre les heures, la grande les minutes.',
       both: 'La petite aiguille montre les heures ({hour}), la grande aiguille les minutes ({minute}).',

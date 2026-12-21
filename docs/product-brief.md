@@ -54,13 +54,14 @@ Terms are defined in [`GLOSSARY.md`](../GLOSSARY.md). Decisions are in [`docs/ad
    upright it is one screen down to Start (a 360 × 640 phone too): the clock shrinks to the height
    left (about 120–230 px), the description is hidden and an ⓘ after the heading's last word opens
    it in an **Info Popup** headed by the Game Name.
-2. **Settings**: choose the Game, Mode and Level (or Hours). Four Games, in this order: Drag Hours,
+2. **Settings**: choose the Game, Mode, Level and Hours. Four Games, in this order: Drag Hours,
    Drag Minutes, Drag Arrows, Set Time (no Level for Drag Hours or Drag Minutes). Each option has a
    one-line description; each Game and Mode also has an icon (Teach: a lightbulb, Test: a check
    mark in a circle). Drag Hours in Teach with Hours 1–12 is picked when Settings opens. Drag Hours
    shows **Hours**: **1–12** "first half of the day" or **13–24** "second half of the day" (uk:
    "Години", "перша / друга половина доби"; no AM/PM); the Drag Hours card then says "Drag the numbers 13–24 to their places". Picking Drag Arrows or Set Time shows the
-   Level, set to 1 minute. Choices are kept until a reload: "Play again" and "Choose game" on the
+   Level, set to 1 minute, and **Hours** below it. The three Games share one Hours choice: picked in
+   one, it stays for the others. Choices are kept until a reload: "Play again" and "Choose game" on the
    Summary keep them. Back returns to Welcome. On a phone Settings fits a 360 × 640 screen down to
    Back and Play for every Game: no card shows its description, the Game and Mode cards are compact
    (a small icon beside the title; Games two by two, Modes side by side), Level and Hours show their
@@ -70,8 +71,8 @@ Terms are defined in [`GLOSSARY.md`](../GLOSSARY.md). Decisions are in [`docs/ad
 3. **Round**: the Game itself. A row of dots shows progress; a Round only moves forward. Under the
    dots, "Task 1 of 10 · Teach" with the Mode's icon before its name.
    Leaving asks "Leave this Round?" and returns to Settings; nothing is kept.
-4. **Summary**: read-only. A line with the Player's name, Game, Mode and Level (Hours in Drag
-   Hours), the score and the
+4. **Summary**: read-only. A line with the Player's name, Game, Mode, Level (Drag Arrows, Set Time) and
+   Hours (every Game but Drag Minutes), the score and the
    Round's dots; then Tasks grouped into **Right** (first) and **Wrong**. Right Tasks are drawn as
    big clocks with their times. Each wrong Task shows the Player's first Answer next to the correct
    one, both as big clocks (on a phone the pair stacks: the Player's Answer, a down arrow, then the
@@ -114,12 +115,12 @@ Player picked and the last name typed.
 
 ## Games
 
-| Game             | Player sees                                                                                     | Player does                                                                               | Round          | Levels              |
-| ---------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------- | ------------------- |
-| **Drag Hours**   | An empty clock face with 12 slots and a tray of shuffled numbers (13–24: an Hour Badge by each) | Drags each number 1–12 onto its slot (13–24: hour N + 12 on the slot of N, 24 at the top) | All 12 numbers | Hours: 1–12 / 13–24 |
-| **Drag Minutes** | An empty clock face with 12 slots, an Hour Badge 1–12 by each, and a tray of shuffled minutes   | Drags each minute 5, 10, … 60 onto the slot of its hour (60 at the top)                   | All 12 minutes | —                   |
-| **Drag Arrows**  | A target Clock Time `H:MM` and a clock with hands at 12:00                                      | Drags the hands to show the target, presses Submit                                        | 10 Tasks       | 1 / 5 / 15 min      |
-| **Set Time**     | A clock showing a Clock Time                                                                    | Enters `H:MM` on an on-screen number pad, presses Submit                                  | 10 Tasks       | 1 / 5 / 15 min      |
+| Game             | Player sees                                                                                     | Player does                                                                               | Round          | Levels                              |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------- | ----------------------------------- |
+| **Drag Hours**   | An empty clock face with 12 slots and a tray of shuffled numbers (13–24: an Hour Badge by each) | Drags each number 1–12 onto its slot (13–24: hour N + 12 on the slot of N, 24 at the top) | All 12 numbers | Hours: 1–12 / 13–24                 |
+| **Drag Minutes** | An empty clock face with 12 slots, an Hour Badge 1–12 by each, and a tray of shuffled minutes   | Drags each minute 5, 10, … 60 onto the slot of its hour (60 at the top)                   | All 12 minutes | —                                   |
+| **Drag Arrows**  | A target Clock Time `H:MM` and a clock with hands at the top                                    | Drags the hands to show the target, presses Submit                                        | 10 Tasks       | 1 / 5 / 15 min; Hours: 1–12 / 13–24 |
+| **Set Time**     | A clock showing a Clock Time                                                                    | Enters `H:MM` on an on-screen number pad, presses Submit                                  | 10 Tasks       | 1 / 5 / 15 min; Hours: 1–12 / 13–24 |
 
 2019 screenshots of the original games are in `docs/original/screenshots/` (reference for mechanics
 only, not for look).
@@ -139,49 +140,66 @@ shows each helped number's first drop next to its slot. In Test the Player's fac
 
 Rules shared by Drag Arrows and Set Time:
 
-- A Clock Time has hours 1–12 and minutes 00–59. No seconds, no 24-hour times, no AM/PM.
+- In Hours 1–12 a Clock Time goes from 1:00 to 12:59. In Hours 13–24 it goes from 13:00 to 23:59, or
+  from 00:00 to 00:59, written 00:15, never 24:15 or 0:15. No seconds, no AM/PM.
+- In 13–24 the face has 00 at the top, then 13–23, and the **24 Circle**, a small circle with 24,
+  above the rim. There are no Hour Badges, because the hands would cover them. The Round, the Hint and the Summary all use this face.
+- In Teach, in both Hours, small **Minute Circles** with the minutes 05–55 sit outside the rim, one by
+  each number, so the hands never cover them. The top one is 00 in 1–12; in 13–24 the 24 Circle
+  keeps that place, and the face's 00 reads as minute 00 too. In Test there are none: the Player
+  works the minutes out. The Hint's clock shows them; the Summary's clocks do not, where they would
+  be too small to read.
 - Minutes are multiples of the Level step. A Round never repeats a Clock Time.
 - In Teach the clock shows the Lit Place, a Teach help: the Minute Hand's tick in the Minute
   Hand's colour, a little thicker, with a glow; and the number of the hour the Hour Hand has passed
-  (at 2:55 the 2, at 12:40 the 12) in the Hour Hand's colour, with a glow. The lit number is drawn
-  over the Grips, so it stays readable where a Grip sits on it (at 3:15 the 3). In Test nothing is
-  lit at any point, before or after dragging. Clocks in the Summary and the wrong-answer popup light
-  nothing.
+  (at 2:55 the 2, at 12:40 the 12, at 00:40 the 00) in the Hour Hand's colour, with a glow. The lit
+  number is drawn over the Grips, so it stays readable where a Grip sits on it (at 3:15 the 3). In Test nothing is
+  lit at any point, before or after dragging. The Hint's clock shows its Lit Place too; clocks in the
+  Summary light nothing.
 
 ### Drag Arrows: how the hands move
 
 - One Clock Time drives both hands, so the hands can never disagree.
 - The short Hour Hand moves gradually between numbers as minutes pass, like a real clock.
-- Dragging the long Minute Hand changes minutes and snaps to the Level step. Passing 12 rolls the
-  hour forward or back.
+- Dragging the long Minute Hand changes minutes and snaps to the Level step. Passing the top rolls the
+  hour forward or back (in 13–24, 23 to 00 and 00 to 13).
 - Dragging the Hour Hand changes only the hour. It jumps to the hour whose position (with the
   current minutes) is nearest the finger. At 1:30 the Hour Hand is between 1 and 2, whichever
   hand was set first.
 - In Teach the lit tick and number follow the hands while they are dragged and stay lit after
   letting go.
-- Hands start at 12:00 for every Task. 12:00 is never a target, so an untouched submit is wrong.
+- The **Hand Legend** by the clock says "Short — hours, Long — minutes". In Teach each row also shows a
+  number as the clock draws it, an hour from the face and a Minute Circle (4 or 16, and 20). Drag
+  Arrows has it in both Modes, in Test with the hands only. Set Time has it in Teach, on tablets and
+  desktops only: on a phone it would take the clock's height.
+- The short Hour Hand is drawn over the long Minute Hand, so both show when they overlap, as at 21:49.
+- Hands start at the top for every Task: 12:00, or 00:00 in 13–24. That time is never a target
+  here, so an untouched submit is wrong (Set Time may show it). In 13–24, the Hour Hand left at the top with the Minute Hand at :15 is
+  00:15: right if that is the Task, wrong otherwise.
 
 ### Set Time: input
 
 - Hour and minute boxes of the same width, up to two digits each. The Player taps a box to select it. One digit reads
   with a leading zero (`1` → 01, `5` minutes → 05).
 - A box is complete when no further digit could fit its range: the hours after a first digit 2–9
-  (shown as typed, `8`), the minutes after a first digit 6–9 (shown at once as `07`), either box
-  after two digits. A complete hour box hands over to the minutes; a complete minute box stays
+  (3–9 in 13–24, where 0, 1 and 2 wait for a second digit; shown as typed, `8`), the minutes after
+  a first digit 6–9 (shown at once as `07`), either box after two digits. A complete hour box hands over to the minutes; a complete minute box stays
   selected and nothing is submitted on its own. A complete box takes no more digits while it stays
-  selected. No leading zero is ever needed (batch 29, #87).
+  selected. No leading zero is ever needed (batch 29, #87). In 13–24 a lone `0` in the hour
+  box reads as 00.
 - The first digit typed into a box after it is selected (tap, ←/→, Tab, the hour hand-over, "Set
   correct answer") replaces what it holds; later digits add to it. Selecting alone loses nothing,
   and until the first digit the box's digits look highlighted, like selected text. So a box is
   retyped without Clear (batch 29, #88).
-- Under each box its range, in every Mode and Level: "1–12" under the hours, "0–59" under the
-  minutes. It only tells the Player which numbers fit; any two-digit value can still be typed
-  (`13`, `00`) and is reported only on Submit. The number pad sits close under the ranges.
+- Under each box its range, in every Mode and Level: "1–12" under the hours ("13–23 or 00" in
+  13–24), "0–59" under the minutes. It only tells the Player which numbers fit; any two-digit
+  value can still be typed (`13` or `00` in 1–12, `24` in 13–24) and is reported only on Submit. The number pad sits close under the ranges.
 - On-screen number pad (0–9, clear). Clear empties the whole selected box. A physical keyboard
   also works: digits, Backspace/Delete to clear, ←/→ or Tab to switch boxes, Enter to submit.
-- Submit is enabled once both boxes have a digit. An impossible value (hour outside 1–12, minute
-  outside 00–59) shows an error under the boxes (on a wide screen in place of the ranges) and is
-  not submitted; the Player fixes it first.
+- Submit is enabled once both boxes have a digit. An impossible value (hour outside 1–12, or in
+  13–24 any hour but 13–23 and 00, such as 24, 12 or 3; minute outside 00–59) shows an error under
+  the boxes (on a wide screen in place of the ranges) and is not submitted; the Player fixes it first. It is not a wrong Answer. In 13–24 the hour error is "Hours
+  go from 13 to 23, or 00".
 
 ## Modes
 
@@ -189,9 +207,13 @@ Rules shared by Drag Arrows and Set Time:
 
 - Every Game shows a wrong Answer the same way: a popup ("Almost! Here's how it is:") with the
   Hint and two buttons. Nothing about the Hint is added to the Round's layout.
-- Set Time and Drag Arrows: the popup shows the correct Answer (a small clock with the Lit Place,
-  plus the digits) and a teaching line for the kind of mistake. The Player's hands or digits stay
-  where they were.
+- Set Time and Drag Arrows: the popup shows the correct Answer (a small clock with the Lit Place
+  and the Minute Circles, plus the digits) and a teaching line for the kind of mistake. The Player's
+  hands or digits stay where they were.
+- The hour line uses the face's numbers ("between 00 and 13 — so the hour is 00"). The minute line
+  names the Minute Circle, not the hour number: "The long hand points at 20 — that's 20 minutes.";
+  between circles it counts the small marks from the last one. On the hour in 13–24, where the face
+  has no 12, it is "The long hand points at the top — so it's 15:00 exactly."
 - **Got it** (on the right, below on a narrow phone, and focused) closes the popup; the Player fixes it themselves. Escape or a tap on
   the scrim does the same. Another wrong try opens the popup again.
 - **Set correct answer** closes the popup and puts it right: in Set Time the digits appear, in Drag
@@ -247,8 +269,10 @@ Rules shared by Drag Arrows and Set Time:
   the drag Games' Submit) has its space kept from the first Task, empty until needed.
 - On a phone the clock is as big as the screen allows, one size for the whole Round: it takes the
   height the header, the dots and the answer area leave, never below about 150 px, and grows on
-  taller phones. Every Round fits a 360 × 640 screen without scrolling, Submit or Done in view, in
-  Teach and Test.
+  taller phones. In Drag Arrows and Set Time the clock is about a sixth smaller than its space, to leave
+  room for the circles outside the rim: the same size in Teach and Test, so it does not
+  jump between Modes. Every Round fits a 360 × 640 screen without scrolling, Submit or Done in view,
+  in Teach and Test.
 - The app is the screen's height and never scrolls as a whole (batch 25): the header stays on top,
   the Footer (Welcome, Settings) at the bottom, and only the screen between them scrolls, when it
   cannot fit (very big text, a phone held sideways, the Privacy Page, a short desktop window).

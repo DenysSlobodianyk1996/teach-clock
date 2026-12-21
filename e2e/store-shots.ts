@@ -108,7 +108,7 @@ for (const lang of STORE_LANGUAGES) {
 
     test('2 Settings', async ({ page }) => {
       await toSettings(page)
-      // Drag Minutes has neither a minute step nor Hours (Drag Hours' 1–12 / 13–24), so the
+      // Drag Minutes has neither a minute step nor Hours, so the
       // screen ends cleanly under the Mode cards with Back and Play in view.
       await radio(page, t('games.dragMinutes.name')).check()
       await radio(page, t('modes.teach.name')).check()

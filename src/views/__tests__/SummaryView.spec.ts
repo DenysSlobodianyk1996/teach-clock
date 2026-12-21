@@ -74,9 +74,45 @@ describe('Summary screen', () => {
         t('games.setTime.name'),
         t('modes.test.name'),
         t('levels.15.name'),
+        t('hours.12.name'),
       ].join(' · '),
     )
     expect(wrapper.findAll('.dots .dot.ok')).toHaveLength(8)
+  })
+
+  it('in Drag Arrows names the Level and the Hours, and writes every time as the Round did', async () => {
+    const { wrapper } = await mountScreen(SummaryView, '/summary', () => {
+      usePlayerStore().setName('Оля')
+      const play = usePlayStore()
+      Object.assign(play.settings, { game: 'dragArrows', mode: 'test', level: 15, hours: 24 })
+      play.startRound(seededRandom(9))
+      play.submitAnswer(clockTime(12, 59))
+      for (let i = 1; i < 10; i++) play.submitAnswer(currentTask(play.round!)!.answer)
+    })
+    expect(wrapper.get('.details').text()).toBe(
+      [
+        t('summary.cheer', { name: 'Оля' }),
+        t('games.dragArrows.name'),
+        t('modes.test.name'),
+        t('levels.15.name'),
+        t('hours.24.name'),
+      ].join(' · '),
+    )
+    const written = tasks().map((task) => formatClockTime(task.answer, 24))
+    const right = wrapper.get('[aria-labelledby="right-title"]')
+    expect(right.findAll('li > span').map((span) => span.text())).toEqual(written.slice(1))
+    const wrong = wrapper.get('[aria-labelledby="wrong-title"] li')
+    expect(wrong.get('.sr-only').text()).toBe(
+      t('summary.pair', {
+        caption: t('summary.yourAnswer'),
+        first: '00:59',
+        answer: written[0]!,
+      }),
+    )
+    expect(wrong.get('s').text()).toBe('00:59')
+    expect(wrong.get('b').text()).toBe(written[0])
+    expect(wrapper.findAll('svg.clock [data-circle24]')).toHaveLength(11)
+    expect(wrapper.find('[data-minute-circle]').exists()).toBe(false)
   })
 
   it('shows Right Tasks as small clocks', async () => {
@@ -86,7 +122,7 @@ describe('Summary screen', () => {
     expect(right.findAll('li > span').map((span) => span.text())).toEqual(
       tasks()
         .slice(2)
-        .map((task) => formatClockTime(task.answer)),
+        .map((task) => formatClockTime(task.answer, 12)),
     )
     expect(right.findAll('li svg.clock')).toHaveLength(8)
   })
@@ -102,7 +138,7 @@ describe('Summary screen', () => {
           t('summary.pair', {
             caption: t('summary.yourAnswer'),
             first: '12:59',
-            answer: formatClockTime(task.answer),
+            answer: formatClockTime(task.answer, 12),
           }),
         ),
     )
@@ -117,7 +153,7 @@ describe('Summary screen', () => {
     const parts = pair.findAll(':scope > [aria-hidden="true"]')
     expect(parts.map((part) => part.classes()[0])).toEqual(['side', 'arrow', 'side'])
     expect(parts[0]!.get('s').text()).toBe('12:59')
-    expect(parts[2]!.get('b').text()).toBe(formatClockTime(tasks()[0]!.answer))
+    expect(parts[2]!.get('b').text()).toBe(formatClockTime(tasks()[0]!.answer, 12))
   })
 
   it('in Teach, lists helped Tasks under Wrong with the first try', async () => {
@@ -127,7 +163,7 @@ describe('Summary screen', () => {
       t('summary.pair', {
         caption: t('summary.firstTry'),
         first: '12:59',
-        answer: formatClockTime(tasks()[0]!.answer),
+        answer: formatClockTime(tasks()[0]!.answer, 12),
       }),
     )
   })

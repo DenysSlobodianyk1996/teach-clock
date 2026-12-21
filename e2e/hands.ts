@@ -2,18 +2,22 @@
 import { t } from './i18n.ts'
 import type { Page } from '@playwright/test'
 
-/** The clock's SVG is 200 units across; the grips sit at these distances from the centre. */
+/** In the clock's SVG units; the grips sit at these distances from the centre. */
 export const MINUTE_TIP = 70
 export const HOUR_TIP = 45
 
 /** A page point at `angle` (0° at 12, clockwise) and `radius` clock units from the centre. */
-async function clockPoint(page: Page, angle: number, radius: number) {
-  const box = (await page.locator('.clock-side svg.clock').boundingBox())!
-  const scale = box.width / 200
+export async function clockPoint(page: Page, angle: number, radius: number) {
+  const clock = page.locator('.clock-side svg.clock')
+  const box = (await clock.boundingBox())!
+  // The face's own centre: the clock's box also holds the circles outside the rim.
+  const pin = (await clock.locator('.c-pin').boundingBox())!
+  const units = await clock.evaluate((svg: SVGSVGElement) => svg.viewBox.baseVal.width)
+  const scale = box.width / units
   const rad = (angle * Math.PI) / 180
   return {
-    x: box.x + box.width / 2 + radius * scale * Math.sin(rad),
-    y: box.y + box.height / 2 - radius * scale * Math.cos(rad),
+    x: pin.x + pin.width / 2 + radius * scale * Math.sin(rad),
+    y: pin.y + pin.height / 2 - radius * scale * Math.cos(rad),
   }
 }
 
@@ -29,7 +33,7 @@ export async function drag(page: Page, radius: number, from: number, through: nu
   await page.mouse.up()
 }
 
-/** From 12:00, turns the Minute Hand clockwise to the target minutes, then the Hour Hand to its hour. */
+/** From the start, hands at the top, turns the Minute Hand clockwise to the target minutes, then the Hour Hand to its hour. */
 export async function setHands(page: Page, time: string) {
   const [hour, minute] = time.split(':').map(Number) as [number, number]
   const steps = Array.from({ length: minute * 2 }, (_, i) => (i + 1) * 3)

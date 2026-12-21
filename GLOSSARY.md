@@ -31,7 +31,7 @@ The minute step that Clock Times in a Round snap to: 1, 5 or 15 minutes (1 by de
 _Avoid_: Priority, difficulty
 
 **Hours**:
-The numbers Drag Hours places, picked in Settings: **1–12** ("first half of the day", the default) or **13–24** ("second half of the day"), where hour N + 12 goes on the slot of N, 24 at the top, with an Hour Badge by every slot. Only Drag Hours has Hours. It changes only the tiles: a Clock Time stays 1–12.
+The half of the day a Round uses, picked in Settings: **1–12** ("first half of the day", the default) or **13–24** ("second half of the day"). Drag Hours, Drag Arrows and Set Time share one choice; Drag Minutes has no Hours. In 13–24, Drag Hours places the numbers 13–24, hour N + 12 on the slot of N and 24 at the top, with an Hour Badge by every slot. Drag Arrows and Set Time use Clock Times from the second half of the day, on a face with 00 at the top, then 13–23, and the 24 Circle above it.
 _Avoid_: AM/PM, 24-hour mode, Day Half
 
 **Round**:
@@ -46,7 +46,7 @@ _Avoid_: Question, puzzle
 The Player's response to a Task, submitted with a button and marked right or wrong.
 
 **Hint**:
-What the wrong-answer popup shows a Player in Teach: in Set Time and Drag Arrows a small clock with the correct Clock Time and its digits; in Drag Hours and Drag Minutes a small face with the number's slot lit and "7 goes between 6 and 8" ("10 goes between 5 and 15"). Its **Set correct answer** button puts the Answer right for the Player (fills the digits, turns the hands, or places the number). A Task or number that needed a Hint counts as wrong.
+What the wrong-answer popup shows a Player in Teach: in Set Time and Drag Arrows a small clock with the correct Clock Time, its Minute Circles and its digits; in Drag Hours and Drag Minutes a small face with the number's slot lit and "7 goes between 6 and 8" ("10 goes between 5 and 15"). Its **Set correct answer** button puts the Answer right for the Player (fills the digits, turns the hands, or places the number). A Task or number that needed a Hint counts as wrong.
 _Avoid_: Tip, solution, Place-It button (retired: its action is now **Set correct answer**)
 
 **Summary**:
@@ -54,7 +54,7 @@ The read-only screen at the end of a Round, grouping Tasks into right and wrong 
 _Avoid_: Results, report
 
 **Settings**:
-The choice of Game, Mode and Level (or Hours, in Drag Hours) the Player makes before a Round. Kept until a reload.
+The choice of Game, Mode, Level and Hours (each only for the Games that have it) the Player makes before a Round. Kept until a reload.
 _Avoid_: Options, setup
 
 **Preferences**:
@@ -68,8 +68,8 @@ _Avoid_: language toggle, language switch
 ### The clock
 
 **Clock Time**:
-An hour (1–12) and a minute shown on an analogue clock; there are no seconds and no 24-hour times.
-_Avoid_: Time value
+An hour and a minute shown on an analogue clock; there are no seconds. The hour is 1–12 in Hours 1–12, and 13–23 or 00 in Hours 13–24. The hour after midnight is written 00:15, never 24:15 or 0:15.
+_Avoid_: Time value, 24:xx
 
 **Hour Hand**:
 The short hand; it moves gradually between numbers as the minutes pass.
@@ -87,6 +87,18 @@ _Avoid_: Handle, knob
 The tick the Minute Hand points to and the number the Hour Hand has passed, lit in the hands' colours. Shown in Teach only, in Drag Arrows and Set Time.
 _Avoid_: Highlight, pointed place, target, ring
 
+**24 Circle**:
+The small circle with 24 above the rim of the Drag Arrows and Set Time clock in Hours 13–24: the 00 at the top is also 24 o'clock. It is part of the face, so it shows in both Modes, in the Hint and in the Summary; it is not a Hint.
+_Avoid_: 24 badge, Hour Badge, Minute Circle
+
+**Minute Circle**:
+One of the small circles outside the rim of the Drag Arrows and Set Time clock, one by each number, with its minutes: 05–55, and 00 at the top in Hours 1–12 (in 13–24 the 24 Circle has that place). Shown in Teach only, in the Round and in the Hint's clock, never in the Summary.
+_Avoid_: Minute badge, Hour Badge, minute number
+
+**Hand Legend**:
+The two rows by the clock that say the short hand shows the hours and the long one the minutes. In Teach each row also has a number as the clock draws it: an hour from the face (4, or 16 in Hours 13–24) and a Minute Circle (20), both from the same place. Drag Arrows always has it, in Test with the hands only; Set Time has it in Teach only, and only where the screen has room, never on a phone.
+_Avoid_: key, description, Hint
+
 ### Games
 
 **Drag Hours**:
@@ -97,7 +109,7 @@ _Avoid_: Drag Numbers
 The Game where the Player drags the minutes 5, 10, … 60 onto an empty clock face: minute N×5 goes on the slot of hour N (60 at the top).
 
 **Hour Badge**:
-The small hour 1–12 by each slot on the Drag Minutes face, and on the Drag Hours face in 13–24. It is part of the face, so it shows in both Modes; it is not a Hint.
+The small hour 1–12 by each slot on the Drag Minutes face, and on the Drag Hours face in 13–24; never on the Drag Arrows or Set Time clock. It is part of the face, so it shows in both Modes; it is not a Hint.
 _Avoid_: hint, label
 
 **Filled Clock**:
@@ -109,15 +121,15 @@ The popup that the ⓘ by a heading opens on a phone, where the text it holds wo
 _Avoid_: tooltip, help, Hint
 
 **Drag Arrows**:
-The Game where the Player is given a Clock Time and drags the Hour Hand and Minute Hand to show it.
+The Game where the Player is given a Clock Time (in the picked Hours) and drags the Hour Hand and Minute Hand to show it.
 _Avoid_: Set the Clock, ArrowManipulation
 
 **Set Time**:
-The Game where the clock shows a Clock Time and the Player enters it as digits.
+The Game where the clock shows a Clock Time (in the picked Hours) and the Player enters it as digits.
 _Avoid_: Read the Clock, TimeArrow
 
 **Range**:
-The numbers a Set Time box accepts, shown under it: "1–12" for the hours, "0–59" for the minutes. Shown in every Mode; it is not a Hint.
+The numbers a Set Time box accepts, shown under it: "1–12" for the hours ("13–23 or 00" in Hours 13–24), "0–59" for the minutes. Shown in every Mode; it is not a Hint.
 _Avoid_: Hint, tooltip
 
 ### Where it runs

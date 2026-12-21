@@ -9,7 +9,7 @@ let wrapper: VueWrapper
 afterEach(() => wrapper?.unmount())
 
 function open(props: Record<string, unknown> = {}) {
-  wrapper = mountComponent(SetTimeAnswer, props)
+  wrapper = mountComponent(SetTimeAnswer, { hours: 12, ...props })
   return wrapper
 }
 
@@ -283,5 +283,46 @@ describe('SetTimeAnswer', () => {
     await tap('5')
     expect(box(t('round.minutes')).text()).toBe('30')
     expect(submit().attributes('disabled')).toBeDefined()
+  })
+})
+
+describe('SetTimeAnswer in 13–24', () => {
+  it('shows the range 13–23 or 00 under the hours, and the minutes as ever', () => {
+    open({ hours: 24 })
+    const range = (name: string) =>
+      wrapper.get(`[id="${box(name).attributes('aria-describedby')}"]`).text()
+    expect(range(t('round.hours'))).toBe(t('round.rangeLate', { from: 13, to: 23 }))
+    expect(range(t('round.minutes'))).toBe(t('round.range', { from: 0, to: 59 }))
+  })
+
+  it('submits 13–23 as typed', async () => {
+    open({ hours: 24 })
+    await tap('2', '3', '5', '9')
+    await submit().trigger('click')
+    expect(wrapper.emitted('submit')).toEqual([[{ hour: 11, minute: 59 }]])
+  })
+
+  it('reads a lone 0 as 00, and shows it once the Player leaves the box', async () => {
+    open({ hours: 24 })
+    await tap('0')
+    expect(box(t('round.hours')).text()).toBe('0')
+    await box(t('round.minutes')).trigger('click')
+    expect(box(t('round.hours')).text()).toBe('00')
+    await tap('1', '5')
+    await submit().trigger('click')
+    expect(wrapper.emitted('submit')).toEqual([[{ hour: 12, minute: 15 }]])
+  })
+
+  it('asks for a fix of 24 with the hours of 13–24, and sends nothing until then', async () => {
+    open({ hours: 24 })
+    await tap('2', '4', '1', '5')
+    await submit().trigger('click')
+    expect(wrapper.get('[role="alert"]').text()).toBe(t('round.errors.hourLate'))
+    expect(wrapper.emitted('submit')).toBeUndefined()
+    await box(t('round.hours')).trigger('click')
+    await tap('0', '0')
+    expect(wrapper.get('[role="alert"]').text()).toBe('')
+    await submit().trigger('click')
+    expect(wrapper.emitted('submit')).toEqual([[{ hour: 12, minute: 15 }]])
   })
 })

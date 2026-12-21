@@ -16,7 +16,7 @@ Apprendre l'heure — enfants
 Un jeu calme pour apprendre à lire l’heure et régler les aiguilles. Sans pub.
 ```
 
-## Full description (2640 / 4000)
+## Full description (2754 / 4000)
 
 ```text
 « Apprendre l'heure » est un jeu calme qui aide les enfants à comprendre une horloge à aiguilles ordinaire : où se placent les nombres, comment compter les minutes, comment régler les aiguilles sur une heure et comment lire l’heure affichée.
@@ -30,7 +30,7 @@ QUATRE JEUX
 • Les aiguilles. Le jeu donne une heure, et votre enfant fait glisser la petite et la grande aiguille pour l’indiquer. La petite aiguille avance progressivement, comme sur une vraie horloge.
 • Lire l’heure. L’horloge indique une heure, et votre enfant l’écrit en chiffres.
 
-Dans « Placer les heures » et « Placer les minutes », un nombre peut être glissé, ou touché puis posé d’un toucher sur sa place : pratique pour les petits doigts. Dans « Les aiguilles » et « Lire l’heure », vous choisissez le pas des minutes : 15, 5 ou 1 minute, du plus facile au plus difficile.
+Dans « Placer les heures » et « Placer les minutes », un nombre peut être glissé, ou touché puis posé d’un toucher sur sa place : pratique pour les petits doigts. Dans « Les aiguilles » et « Lire l’heure », vous choisissez le pas des minutes : 15, 5 ou 1 minute, du plus facile au plus difficile. Ces deux jeux proposent aussi les heures de 13 à 24 : votre enfant s’exerce avec des heures comme 15:40 ou 00:15.
 
 DEUX MODES
 

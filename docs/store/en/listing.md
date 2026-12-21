@@ -16,7 +16,7 @@ Teach Clock — clock for kids
 A calm game where kids learn to read a clock and set its hands. No ads.
 ```
 
-## Full description (2314 / 4000)
+## Full description (2410 / 4000)
 
 ```text
 Teach Clock is a calm game that helps children understand an ordinary clock with hands: where the numbers go, how to count the minutes, how to set the hands to a time, and how to read what time the clock shows.
@@ -30,7 +30,7 @@ FOUR GAMES
 • Drag Arrows. The game gives a time, and your child drags the hour hand and the minute hand to show it. The hour hand moves gradually, just like on a real clock.
 • Set Time. The clock shows a time, and your child types it in as digits.
 
-In Drag Hours and Drag Minutes a number can be dragged, or tapped and then tapped into its place: easy for small fingers. In Drag Arrows and Set Time you can choose the minute step: 15, 5 or 1 minute, from easy to harder.
+In Drag Hours and Drag Minutes a number can be dragged, or tapped and then tapped into its place: easy for small fingers. In Drag Arrows and Set Time you can choose the minute step: 15, 5 or 1 minute, from easy to harder. Both games also have the hours 13 to 24, so your child can practise times like 15:40 and 00:15.
 
 TWO MODES
 

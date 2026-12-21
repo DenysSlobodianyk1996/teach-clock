@@ -151,6 +151,32 @@ input {
   /* In Drag Arrows the numbers sit over the grips; a press on one must reach the grip. */
   pointer-events: none;
 }
+/* 13–24: the 24 Circle above the rim, drawn like the face. */
+.c-circle24 {
+  fill: var(--face);
+  stroke: var(--rim);
+  stroke-width: 2;
+}
+.c-circle24-num {
+  fill: var(--num);
+  font:
+    900 13px 'Nunito',
+    sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* The Minute Circles outside the rim, in the Minute Hand's hue. */
+.c-minute-circle {
+  fill: var(--minute-circle);
+}
+.c-minute-circle-num {
+  fill: var(--minute-circle-ink);
+  font:
+    900 14.5px 'Nunito',
+    sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 /* Both hands are thin, so a number they cross stays readable; they differ by length and colour. */
 .c-hour {
   stroke: var(--hour);

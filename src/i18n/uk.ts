@@ -80,10 +80,13 @@ export default {
     minutes: 'Хвилини',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to} або 00',
     clear: 'Стерти',
     submit: 'Перевірити',
     errors: {
       hour: 'Години — від 1 до 12',
+      hourLate: 'Години — від 13 до 23 або 00',
       minute: 'Хвилини — від 00 до 59',
     },
   },
@@ -97,9 +100,10 @@ export default {
       hourOn: 'Коротка стрілка показує на {hour} — отже, година {hour}.',
       hourBetween: 'Коротка стрілка між {hour} і {next} — отже, година {hour}.',
       minuteZero: 'Довга стрілка показує на 12 — отже, рівно {time}.',
-      minuteOn: 'Довга стрілка показує на {number}. Рахуй п’ятірками: це {minute} хв.',
+      minuteTop: 'Довга стрілка показує вгору — отже, рівно {time}.',
+      minuteOn: 'Довга стрілка показує на {circle} — це {minute} хв.',
       minuteBetween:
-        'Довга стрілка трохи далі за {number}. Рахуй маленькі поділки — виходить {minute} хв.',
+        'Довга стрілка трохи далі за {circle}. Рахуй далі маленькі поділки — виходить {minute} хв.',
       swapped: 'Не переплутай стрілки: коротка показує години, а довга — хвилини.',
       both: 'Коротка стрілка показує години ({hour}), а довга — хвилини ({minute}).',
     },

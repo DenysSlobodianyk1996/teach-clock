@@ -80,10 +80,13 @@ export default {
     minutes: 'Minutos',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to} o 00',
     clear: 'Borrar',
     submit: 'Comprobar',
     errors: {
       hour: 'Horas: de 1 a 12',
+      hourLate: 'Horas: de 13 a 23, o 00',
       minute: 'Minutos: de 00 a 59',
     },
   },
@@ -99,10 +102,10 @@ export default {
       hourBetween:
         'La manecilla pequeña está entre los números {hour} y {next}: la hora es {hour}.',
       minuteZero: 'La manecilla grande señala el número 12: la hora exacta es {time}.',
-      minuteOn:
-        'La manecilla grande señala el número {number}. Cuenta de 5 en 5: es el minuto {minute}.',
+      minuteTop: 'La manecilla grande señala hacia arriba: la hora exacta es {time}.',
+      minuteOn: 'La manecilla grande señala el {circle}: es el minuto {minute}.',
       minuteBetween:
-        'La manecilla grande acaba de pasar el número {number}. Cuenta las marcas pequeñas: es el minuto {minute}.',
+        'La manecilla grande acaba de pasar el {circle}. Cuenta las marcas pequeñas desde ahí: es el minuto {minute}.',
       swapped: 'No confundas las manecillas: la pequeña marca las horas y la grande los minutos.',
       both: 'La manecilla pequeña marca las horas ({hour}) y la manecilla grande los minutos ({minute}).',
     },

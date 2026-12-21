@@ -15,6 +15,9 @@
   --num: #2a2633;
   --hour: #e5604b;
   --minute: #11727a;
+  /* The Minute Circles and their digits. */
+  --minute-circle: #d9e5df;
+  --minute-circle-ink: #0e676e;
   --pin: #2a2633;
   --accent: #f2b84b;
   --accent-ink: #2a2214;
@@ -67,6 +70,8 @@
   --face: #f1e6cf;
   --rim: #d9a441;
   --minute: #157f86;
+  --minute-circle: #23434c;
+  --minute-circle-ink: #8fd4d7;
   --accent: #f0b444;
   --tile: #f1e6cf;
   --good: #7fd49a;

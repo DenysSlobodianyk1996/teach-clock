@@ -7,7 +7,7 @@
  * 360 × 640 with the bars
  * (batch 21, ticket 01). e2e/fits-small-phone.spec.ts keeps 360 × 640 without bars.
  */
-import { startingWith, t } from './i18n.ts'
+import { LOCALES, startingWith, t, tIn } from './i18n.ts'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { startRound } from './round.ts'
 
@@ -123,6 +123,30 @@ test.describe('an upright 360 × 640 phone with system bars', () => {
     await expectFooterClear(page, UPRIGHT)
   })
 
+  for (const code of LOCALES) {
+    test(`Settings with four sections, ${code}: nothing to scroll, every card easy to tap`, async ({
+      page,
+    }) => {
+      await page.addInitScript((l) => localStorage.setItem('teach-clock.locale', l), code)
+      await page.goto('/')
+      await page.getByLabel(tIn(code, 'welcome.nameLabel')).fill('Оля')
+      await page.getByRole('button', { name: tIn(code, 'welcome.start') }).click()
+      for (const game of ['dragArrows', 'setTime'] as const) {
+        await page
+          .getByRole('radio', { name: startingWith(tIn(code, `games.${game}.name`)) })
+          .check()
+        await expect(page.locator('.settings fieldset')).toHaveCount(4)
+        expect(
+          await page.locator('main').evaluate((m) => m.scrollHeight - m.clientHeight),
+          `${game}: nothing to scroll`,
+        ).toBeLessThanOrEqual(0)
+        const targets = page.locator('.settings .choice, .settings .actions button')
+        for (const target of await targets.all())
+          expect((await target.boundingBox())!.height, 'easy to tap').toBeGreaterThanOrEqual(44)
+      }
+    })
+  }
+
   // Set Time and Drag Arrows keep a 150 px clock and 48 px keys, so on this screen they may scroll a
   // little; they fit a 360 × 720 screen with bars (below).
   for (const game of ['dragHours', 'dragMinutes'] as const) {
@@ -148,6 +172,18 @@ test.describe('an upright 360 × 720 phone with system bars', () => {
   test.use({ viewport: { width: 360, height: 720 } })
 
   test.beforeEach(({ page }) => withSystemBars(page, UPRIGHT))
+
+  test('Settings with four sections, Drag Arrows: nothing to scroll, Back and Play clear', async ({
+    page,
+  }) => {
+    await toSettings(page)
+    await page.getByRole('radio', { name: startingWith(t('games.dragArrows.name')) }).check()
+    expect(
+      await page.locator('main').evaluate((m) => m.scrollHeight - m.clientHeight),
+      'nothing to scroll',
+    ).toBeLessThanOrEqual(0)
+    await expectInSafeArea(page, [page.locator('.settings .actions button')], UPRIGHT, 'Settings')
+  })
 
   for (const game of ['setTime', 'dragArrows', 'dragHours', 'dragMinutes'] as const) {
     test(`${game}: the header and the Round in the safe area, nothing to scroll`, async ({

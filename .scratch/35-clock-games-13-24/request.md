@@ -26,7 +26,7 @@ Drag Arrows:
 
 Set Time:
 
-7. The Range under the hour box is "13–23, 00".
+7. The Range under the hour box is "13–23 or 00" (first "13–23, 00"; changed in ticket 05).
 8. An impossible hour (24, 12, 3…) shows "Hours go from 13 to 23, or 00" for the Player to fix; it is not a wrong Answer.
 9. After a first digit 0, 1 or 2 the hour box waits for a second; after 3–9 it hands over to the minutes. A lone 0 reads as 00.
 

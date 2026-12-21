@@ -77,10 +77,13 @@ export default {
     minutes: 'Minuten',
     /** A box's range, shown under it. */
     range: '{from}–{to}',
+    /** The hour box's in 13–24: 00 is the hour after midnight. */
+    rangeLate: '{from}–{to} oder 00',
     clear: 'Löschen',
     submit: 'Prüfen',
     errors: {
       hour: 'Stunden: von 1 bis 12',
+      hourLate: 'Stunden: von 13 bis 23 oder 00',
       minute: 'Minuten: von 00 bis 59',
     },
   },
@@ -96,10 +99,10 @@ export default {
       hourBetween:
         'Der kleine Zeiger steht zwischen {hour} und {next} – die Stunde ist also {hour}.',
       minuteZero: 'Der große Zeiger zeigt auf die Zahl 12 – es ist also genau {time}.',
-      minuteOn:
-        'Der große Zeiger zeigt auf die Zahl {number}. Zähle in Fünferschritten: Das ergibt Minute {minute}.',
+      minuteTop: 'Der große Zeiger zeigt nach oben – es ist also genau {time}.',
+      minuteOn: 'Der große Zeiger zeigt auf die {circle} – das ist Minute {minute}.',
       minuteBetween:
-        'Der große Zeiger steht kurz hinter der Zahl {number}. Zähle die kleinen Striche: Das ergibt Minute {minute}.',
+        'Der große Zeiger steht kurz hinter der {circle}. Zähle von dort die kleinen Striche: Das ergibt Minute {minute}.',
       swapped: 'Verwechsle die Zeiger nicht: Der kleine zeigt die Stunden, der große die Minuten.',
       both: 'Der kleine Zeiger zeigt die Stunden ({hour}), der große Zeiger die Minuten ({minute}).',
     },

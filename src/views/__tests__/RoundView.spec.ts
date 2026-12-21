@@ -6,7 +6,7 @@ import { mountScreen } from '@/test/mountScreen'
 import { usePlayerStore } from '@/stores/player'
 import { usePlayStore } from '@/stores/play'
 import { seededRandom } from '@/game/tasks'
-import type { Game, Mode } from '@/game/settings'
+import type { Game, Hours, Mode } from '@/game/settings'
 import { clockTime } from '@/game/clockTime'
 import { describeMistake } from '@/game/mistakes'
 import { t } from '@/test/i18n'
@@ -14,11 +14,11 @@ import { t } from '@/test/i18n'
 let wrapper: VueWrapper
 afterEach(() => wrapper.unmount())
 
-async function open(game: Game = 'setTime', mode: Mode = 'test') {
+async function open(game: Game = 'setTime', mode: Mode = 'test', hours: Hours = 12) {
   const screen = await mountScreen(RoundView, '/round', () => {
     usePlayerStore().setName('Оля')
     const play = usePlayStore()
-    play.settings = { game, mode, level: 15, hours: 12 }
+    play.settings = { game, mode, level: 15, hours }
     play.startRound(seededRandom(5))
   })
   wrapper = screen.wrapper
@@ -76,6 +76,29 @@ describe('Round screen Lit Place, shown in Teach only', () => {
     expect(litTick().exists()).toBe(false)
     expect(litNumbers()).toHaveLength(0)
   })
+})
+
+describe('Round screen, Minute Circles', () => {
+  const circles = () => wrapper.findAll('.clock-side [data-minute-circle]').map((c) => c.text())
+  const clockSize = () => wrapper.get('.clock-side svg.clock').attributes('viewBox')
+
+  it.each([
+    ['setTime', 12],
+    ['setTime', 24],
+    ['dragArrows', 12],
+    ['dragArrows', 24],
+  ] as const)(
+    '%s in %i: shown in Teach, not in Test, the clock the same size',
+    async (game, hours) => {
+      await open(game, 'teach', hours)
+      expect(circles()).toHaveLength(hours === 12 ? 12 : 11)
+      const size = clockSize()
+      wrapper.unmount()
+      await open(game, 'test', hours)
+      expect(circles()).toEqual([])
+      expect(clockSize()).toBe(size)
+    },
+  )
 })
 
 describe('Round screen, Set Time', () => {
@@ -148,7 +171,7 @@ describe('Round screen, Set Time in Teach', () => {
     expect(popup.findAll('.c-num.lit')).toHaveLength(1)
     expect(popup.get('.big-time').text()).toBe(correct)
     const [h, m] = correct.split(':').map(Number) as [number, number]
-    const mistake = describeMistake(clockTime(h, m), clockTime(12, 1))
+    const mistake = describeMistake(clockTime(h, m), clockTime(12, 1), 12)
     expect(popup.get('#wrong-why').text()).toBe(t(`teach.mistakes.${mistake.kind}`, mistake.params))
 
     await button(t('teach.gotIt'))!.trigger('click')
@@ -208,6 +231,21 @@ describe('Round screen, Set Time in Teach', () => {
     expect(wrapper.text()).toContain(t('round.progress', { n: 2, total: 10 }))
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
     expect(dotClasses().slice(0, 2)).toEqual(['help', 'now'])
+  })
+
+  it('in 13–24, shows 13–23 or 00 in the Round, the Hint, the boxes and after Set correct answer', async () => {
+    await open('setTime', 'teach', 24)
+    const correct = shownTime()
+    expect(correct).toMatch(/^(00|1[3-9]|2[0-3]):/)
+    expect(wrapper.find('.clock-side [data-circle24]').exists()).toBe(true)
+    await answer(correct.startsWith('13') ? '14:01' : '13:01')
+    expect(wrapper.get('[role="dialog"] .big-time').text()).toBe(correct)
+    await button(t('teach.setCorrect'))!.trigger('click')
+    const [hour, minute] = correct.split(':')
+    expect(wrapper.get(`[aria-label="${t('round.hours')}"]`).text()).toBe(hour)
+    expect(wrapper.get(`[aria-label="${t('round.minutes')}"]`).text()).toBe(minute)
+    await button(t('round.submit'))!.trigger('click')
+    expect(wrapper.get('[role="status"]').text()).toBe(t('teach.right'))
   })
 
   it('a right first try turns the dot green after the toast', async () => {
@@ -297,6 +335,61 @@ describe('Round screen, Drag Arrows in Test', () => {
   })
 })
 
+describe('Round screen, Drag Arrows in 13–24', () => {
+  async function openLate(mode: Mode) {
+    const screen = await mountScreen(RoundView, '/round', () => {
+      usePlayerStore().setName('Оля')
+      const play = usePlayStore()
+      play.settings = { game: 'dragArrows', mode, level: 15, hours: 24 }
+      play.startRound(seededRandom(5))
+    })
+    wrapper = screen.wrapper
+    return screen
+  }
+
+  it('writes the target as 00:xx or 13:00–23:59 on the 13–24 face, the hands starting at 00:00', async () => {
+    await openLate('test')
+    for (let i = 0; i < 10; i++) {
+      expect(target()).toMatch(/^(00|1[3-9]|2[0-3]):\d{2}$/)
+      expect(target()).not.toBe('00:00')
+      expect(wrapper.find('.clock-side [data-circle24]').exists()).toBe(true)
+      expect(handsLabel()).toBe(handsAt('00:00'))
+      await submitHands()
+    }
+  })
+
+  it('takes the hands at the target as a right Answer', async () => {
+    await openLate('test')
+    const first = target()
+    await setHands(first)
+    expect(handsLabel()).toBe(handsAt(first))
+    await submitHands()
+    expect(dotClasses().slice(0, 2)).toEqual(['ok', 'now'])
+  })
+
+  it('in Teach, the Hint and its line use the numbers of the face', async () => {
+    await openLate('teach')
+    const correct = target()
+    const [h, m] = correct.split(':').map(Number) as [number, number]
+    // Another hour with the same minutes, so the line is about the hour.
+    const other = ((h + 2) % 12) + 12
+    await setHands(`${other}:${m}`)
+    await submitHands()
+    const popup = wrapper.get('[role="dialog"]')
+    expect(popup.get('.big-time').text()).toBe(correct)
+    expect(popup.find('[data-circle24]').exists()).toBe(true)
+    const hour = String(h).padStart(2, '0')
+    const next = h === 23 ? '00' : h === 0 ? '13' : String(h + 1)
+    expect([
+      t('teach.mistakes.hourBetween', { hour, next }),
+      t('teach.mistakes.hourOn', { hour }),
+    ]).toContain(popup.get('#wrong-why').text())
+
+    await button(t('teach.setCorrect'))!.trigger('click')
+    expect(handsLabel()).toBe(handsAt(correct))
+  })
+})
+
 describe('Round screen, Drag Arrows in Teach', () => {
   beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }))
   afterEach(() => vi.useRealTimers())
@@ -325,7 +418,7 @@ describe('Round screen, Drag Arrows in Teach', () => {
     expect(popup.get('.big-time').text()).toBe(correct)
     const [h, m] = correct.split(':').map(Number) as [number, number]
     const [wh] = wrong.split(':').map(Number) as [number]
-    const mistake = describeMistake(clockTime(h, m), clockTime(wh, 0))
+    const mistake = describeMistake(clockTime(h, m), clockTime(wh, 0), 12)
     expect(popup.get('#wrong-why').text()).toBe(t(`teach.mistakes.${mistake.kind}`, mistake.params))
 
     await button(t('teach.gotIt'))!.trigger('click')
