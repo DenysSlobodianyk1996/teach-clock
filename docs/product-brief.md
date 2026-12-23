@@ -65,7 +65,8 @@ Terms are defined in [`GLOSSARY.md`](../GLOSSARY.md). Decisions are in [`docs/ad
    Summary keep them. Back returns to Welcome. On a phone Settings fits a 360 × 640 screen down to
    Back and Play for every Game: no card shows its description, the Game and Mode cards are compact
    (a small icon beside the title; Games two by two, Modes side by side), Level and Hours show their
-   titles only, and the greeting is smaller. The Game and Mode headings each have an ⓘ that opens an
+   titles only, and the greeting is smaller. The sections stand clearly further apart than the cards inside
+   them: the gap grows with the screen, up to 28 px, and is the same for every Game. The Game and Mode headings each have an ⓘ that opens an
    Info Popup listing every option by name with its description (the Drag Hours line follows the
    picked Hours).
 3. **Round**: the Game itself. A row of dots shows progress; a Round only moves forward. Under the
