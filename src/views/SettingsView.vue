@@ -191,6 +191,10 @@ function startRound() {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  /* The sections stand apart, up to 28 px: the gap takes the height <main> has left, shared between
+     the five gaps of four sections, so it never changes with the Game. The px taken off is all but
+     the gaps, at its tallest over the languages; each phone tier below has its own. */
+  gap: clamp(16px, calc((100cqh - 780px) / 5), 28px);
   padding: 4px clamp(20px, 4.7vw, 48px) 32px;
   padding: 4px clamp(20px, 4.7cqi, 48px) 32px;
 }
@@ -329,6 +333,7 @@ h1 {
   .settings {
     padding: 4px 20px 24px;
     gap: 12px;
+    gap: clamp(12px, calc((100cqh - 520px) / 5), 28px);
   }
   /* Back and Play follow the last section with the usual gap, not pinned to the screen's bottom,
      so a tall screen shows no empty band between the cards and the buttons. The block sits in the
@@ -416,6 +421,7 @@ h1 {
   @media (max-height: 820px) {
     .settings {
       gap: 8px;
+      gap: clamp(8px, calc((100cqh - 440px) / 5), 28px);
       padding-bottom: 12px;
     }
     h1 {
@@ -448,6 +454,7 @@ h1 {
   @media (max-height: 680px) {
     .settings {
       gap: 5px;
+      gap: clamp(5px, calc((100cqh - 396px) / 5), 28px);
       padding-top: 0;
       padding-bottom: 6px;
     }
