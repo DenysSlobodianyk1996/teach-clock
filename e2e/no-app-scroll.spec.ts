@@ -78,6 +78,17 @@ for (const viewport of [
             tops.push((await heading.boundingBox())!.y)
           }
           expect(tops, 'the sections in order').toEqual([...tops].sort((a, b) => a - b))
+          // The sections stand apart: a gap at least twice the one between a section's own cards.
+          const gaps = await page.locator('.settings').evaluate((settings) => {
+            const groups = [...settings.querySelectorAll('.group')].map((g) =>
+              g.getBoundingClientRect(),
+            )
+            return {
+              sections: Math.min(...groups.slice(1).map((g, i) => g.top - groups[i]!.bottom)),
+              cards: parseFloat(getComputedStyle(settings.querySelector('.row')!).rowGap),
+            }
+          })
+          expect(gaps.sections, 'the sections apart').toBeGreaterThanOrEqual(2 * gaps.cards)
           const targets = page.locator('.settings').locator('.choice, .actions button')
           await expect(targets).toHaveCount(13)
           for (const target of await targets.all()) {
