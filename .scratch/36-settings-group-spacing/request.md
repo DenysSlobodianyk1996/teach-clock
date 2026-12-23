@@ -15,5 +15,7 @@ A request from the author, as given.
 
 - `src/views/SettingsView.vue`: `gap` from `<main>`'s height (`cqh`), with the old value as the fallback for old WebViews.
 - `e2e/no-app-scroll.spec.ts`: the gap between sections is at least twice the gap between cards.
+- Follow-up: the four `PhoneSettings*` boards, locally and on the online canvas, and store image 2 (Settings) in every language and size. The other store images do not show Settings.
+- From the author, now a rule in `CLAUDE.md`: "after ui change update local and external canvas + store images. for any near ready pr".
 
 ![Before and after](images/01-before-after.png)
